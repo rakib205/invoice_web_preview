@@ -2180,7 +2180,31 @@ export const TRADES: Trade[] = [
       },
     ],
     guides: ["how-to-invoice-a-client", "how-to-send-an-invoice-on-whatsapp", "invoice-payment-terms"],
-    dateModified: "2026-10-31",
+    templateDetail: {
+      lineItems: [
+        { item: "Regular session, by date and length", note: "List each date, for example Oct 2, 9, 16, so the parent can check the invoice against the calendar." },
+        { item: "Session package", note: "Bill a block of sessions as one line and note how many are left after this invoice." },
+        { item: "Test prep or practice test review", note: "Bill SAT, ACT, or exam prep separately from regular lessons, since it is often priced higher." },
+        { item: "Longer or extra session", note: "Show the extra minutes as their own line when a session runs over the usual length." },
+        { item: "Materials or workbook fee", note: "Itemize printed materials or books, with the cost, instead of folding them into your rate." },
+        { item: "Late cancellation charge", note: "Its own line, labeled with the date and the percentage of the session fee, as agreed in your policy." },
+      ],
+      rates: {
+        summary:
+          "Wiingy's 2026 analysis of about 13,900 tutoring listings across platforms and subjects found an overall average near $50.60 an hour. Rates move a lot with subject, grade level, and credentials, so treat that as a midpoint rather than a target and check what tutors near you charge.",
+        asOf: "November 2026",
+        source: { label: "Wiingy: private tutoring cost by city", url: "https://wiingy.com/research/private-tutoring-cost-by-city/" },
+      },
+      mustShow: [
+        "The parent or guardian as the bill-to name, with the student's name in the description.",
+        "The date and length of every session billed.",
+        "The subject or level, such as Algebra 2 or SAT math.",
+        "Your cancellation policy, in the notes, next to any charge that uses it.",
+        "Sessions remaining on a package, when you sell packages.",
+        "A due date that gives the family clear time to pay before the next month's lessons.",
+      ],
+    },
+    dateModified: "2026-11-29",
   },
   {
     slug: "personal-trainers",
