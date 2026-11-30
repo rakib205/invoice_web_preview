@@ -2298,7 +2298,30 @@ export const TRADES: Trade[] = [
       },
     ],
     guides: ["how-to-send-an-invoice-on-whatsapp", "invoice-payment-terms", "how-to-invoice-a-client"],
-    dateModified: "2026-10-31",
+    templateDetail: {
+      lineItems: [
+        { item: "Session package", note: "Name the package and session length, such as '10 sessions × 60 min', with the package price on one line." },
+        { item: "Single or drop-in sessions", note: "List each session with its date when you bill pay-as-you-go clients weekly or monthly." },
+        { item: "Assessment or intake session", note: "Bill a first fitness assessment separately, or show it as included in the package." },
+        { item: "Nutrition or program add-ons", note: "Meal plans and written programs each get their own line instead of being folded into the session price." },
+        { item: "Online coaching period", note: "State the dates covered, such as 'remote coaching, Dec 1 to Dec 28', and what check-ins are included." },
+        { item: "Late-cancellation or no-show fee", note: "Name the session date and refer to the 24-hour policy the client agreed to." },
+        { item: "Travel or in-home surcharge", note: "Show it as its own line when you train at the client's home or a park." },
+      ],
+      rates: {
+        summary:
+          "GoodRx's guide puts the typical US personal trainer at about $40 to $70 per one-hour session, while other 2026 guides report higher rates at premium gyms and in big cities, and lower per-person rates for semi-private or online sessions. Packages are often discounted compared with single sessions. Treat these as rough ranges and set your price from your local market and experience.",
+        asOf: "November 2026",
+        source: { label: "GoodRx: how much does a personal trainer cost?", url: "https://www.goodrx.com/well-being/movement-exercise/how-much-does-a-personal-trainer-cost" },
+      },
+      mustShow: [
+        "The package or sessions billed, with session length and the dates covered.",
+        "The package expiry date, so unused sessions don't carry over indefinitely.",
+        "Your cancellation and no-show policy in a short line near the payment terms.",
+        "Your certification or business insurance details if clients or the gym you train at ask for them.",
+      ],
+    },
+    dateModified: "2026-11-30",
   },
   {
     slug: "pet-groomers",
