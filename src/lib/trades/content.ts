@@ -2418,7 +2418,30 @@ export const TRADES: Trade[] = [
       },
     ],
     guides: ["invoice-vs-receipt", "how-to-send-an-invoice-on-whatsapp", "how-to-follow-up-on-unpaid-invoice"],
-    dateModified: "2026-10-31",
+    templateDetail: {
+      lineItems: [
+        { item: "Base groom by pet", note: "One line per pet, with the pet's name, breed, and size, such as 'Full groom, large double coat – Bailey'." },
+        { item: "Bath-only or tidy-up services", note: "List a bath and brush-out or a face, feet, and sanitary trim separately from a full haircut." },
+        { item: "Nail trim or nail grinding", note: "Show it as its own line when it's not already part of your standard groom." },
+        { item: "De-shedding or de-matting", note: "Bill de-matting by time, for example per 15 minutes, and say so on the line so the owner isn't surprised." },
+        { item: "Add-ons", note: "Teeth brushing, flea or medicated baths, and blueberry facials each get a named line." },
+        { item: "Mobile or travel fee", note: "Show the van or distance charge separately from the grooming price." },
+        { item: "No-show or late-cancellation fee", note: "Name the missed appointment date and refer to the policy the owner agreed to." },
+      ],
+      rates: {
+        summary:
+          "Adopt-a-Pet's 2026 guide puts a full dog groom at roughly $40 to $100 and de-matting or de-shedding add-ons at $10 to $25. Other 2026 guides give about $35 to $80 for small dogs, $50 to $110 for medium dogs, and $65 to $195 for large or giant breeds, and report that mobile grooming often costs 20% to 60% more than a salon. Guides define a full groom differently, so treat these as rough ranges and price from your local market, coat type, and time.",
+        asOf: "December 2026",
+        source: { label: "Adopt-a-Pet: how much does dog grooming cost?", url: "https://www.adoptapet.com/blog/health/how-much-cost-groom-dog" },
+      },
+      mustShow: [
+        "Each pet's name, breed, and size next to its own services, so multi-pet invoices are easy to follow.",
+        "A short reason for any de-matting or extra-handling charge, ideally agreed before the groom.",
+        "The next appointment date or recommended grooming interval.",
+        "Your no-show and cancellation policy near the payment terms.",
+      ],
+    },
+    dateModified: "2026-12-01",
   },
   {
     slug: "caterers",
