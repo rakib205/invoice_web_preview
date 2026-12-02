@@ -477,7 +477,7 @@ export const GUIDES: Guide[] = [
       "A simple follow-up schedule for unpaid invoices, plus copy-and-paste reminder messages for email, text, and WhatsApp that stay polite and get results.",
     datePublished: "2026-10-31",
     dateModified: "2026-10-31",
-    related: ["invoice-payment-terms", "how-to-charge-late-fees", "get-paid-faster-as-a-freelancer", "how-to-send-an-invoice-on-paypal"],
+    related: ["invoice-payment-terms", "how-to-charge-late-fees", "get-paid-faster-as-a-freelancer", "invoice-vs-statement"],
     trades: ["freelancers", "contractors", "consultants"],
     body: [
       {
@@ -748,7 +748,7 @@ export const GUIDES: Guide[] = [
       "An invoice asks for payment; a receipt confirms it. See what each one includes, when to send it, and whether your business needs both documents.",
     datePublished: "2026-10-31",
     dateModified: "2026-10-31",
-    related: ["estimate-vs-invoice", "invoice-vs-bill", "how-to-number-invoices", "invoice-vs-purchase-order"],
+    related: ["estimate-vs-invoice", "invoice-vs-bill", "invoice-vs-statement", "invoice-vs-purchase-order"],
     trades: ["cleaners", "handymen", "pet-groomers", "auto-mechanics"],
     body: [
       {
@@ -1586,7 +1586,7 @@ export const GUIDES: Guide[] = [
       "Lawn mowing typically costs $43–$70 per visit, or $32–$68 per hour. See 2026 rates by lot size, how to set your price, and a sample invoice.",
     datePublished: "2026-11-18",
     dateModified: "2026-11-18",
-    related: ["how-to-write-an-estimate", "how-much-to-charge-for-pressure-washing", "how-to-invoice-labor-and-materials"],
+    related: ["how-to-write-an-estimate", "how-much-to-charge-for-pressure-washing", "how-to-invoice-labor-and-materials", "invoice-vs-statement"],
     trades: ["landscapers", "handymen", "contractors"],
     body: [
       {
@@ -1871,7 +1871,7 @@ export const GUIDES: Guide[] = [
       "An invoice asks for payment; a purchase order authorizes a purchase. See who sends each, when, what goes on them, and how a PO number gets you paid.",
     datePublished: "2026-11-25",
     dateModified: "2026-11-25",
-    related: ["invoice-vs-bill", "estimate-vs-invoice", "invoice-vs-receipt"],
+    related: ["invoice-vs-bill", "estimate-vs-invoice", "invoice-vs-receipt", "invoice-vs-statement"],
     trades: ["contractors", "caterers", "movers"],
     body: [
       {
@@ -1994,6 +1994,145 @@ export const GUIDES: Guide[] = [
       {
         type: "p",
         text: "Invoiceflint covers the seller's side of the paperwork. You can send the estimate, let the client accept it online, and convert it to an invoice in one tap so the line items and totals carry over. Add the client's PO number in the invoice notes or in a line item description so it travels with the invoice. You send it by link, email, WhatsApp, or PDF, get a notification when the client opens it, and mark it paid when the money arrives. Invoiceflint doesn't create purchase orders, since those come from your client. It is free to download; sending requires Pro, which starts with a free trial.",
+      },
+    ],
+  },
+  {
+    slug: "invoice-vs-statement",
+    title: "Invoice vs. Statement: What's the Difference?",
+    description:
+      "An invoice requests payment for one job; a statement summarizes a client's account over time. See when to send each, with an example and a message to copy.",
+    datePublished: "2026-12-02",
+    dateModified: "2026-12-02",
+    related: ["invoice-vs-purchase-order", "how-to-follow-up-on-unpaid-invoice", "invoice-vs-receipt"],
+    trades: ["cleaners", "landscapers", "contractors"],
+    body: [
+      {
+        type: "p",
+        text: "An invoice asks a client to pay for one specific job or delivery, and it has its own number and due date. A statement of account is a summary of everything between you and a client over a period: invoices sent, payments received, credits, and the balance still owed.",
+      },
+      {
+        type: "p",
+        text: "Most small businesses need both. You send an invoice when the work is done, and you send a statement when a repeat client has several invoices open and needs a clear picture of what they owe. Here is how they differ and when each one gets you paid sooner.",
+      },
+      { type: "h2", text: "What is the difference between an invoice and a statement?" },
+      {
+        type: "table",
+        head: ["", "Invoice", "Statement of account"],
+        rows: [
+          ["What it covers", "One job, delivery, or milestone", "A whole period: all invoices, payments, and credits"],
+          ["Purpose", "Requests payment for the work", "Shows the running balance and reminds the client what is outstanding"],
+          ["When you send it", "Right after the work is done", "Monthly, or whenever a client has several open invoices"],
+          ["Has its own number?", "Yes, a unique invoice number", "No. It lists the invoice numbers it summarizes"],
+          ["Creates a new amount owed?", "Yes", "No. It reports amounts already billed"],
+          ["Typical recipient", "Any client", "Repeat clients with several invoices"],
+        ],
+      },
+      { type: "h2", text: "When should you send a statement instead of an invoice?" },
+      {
+        type: "p",
+        text: "Never instead. A statement can't replace an invoice, because it doesn't bill for new work. It is a follow-up and reconciliation tool. Send one in these situations:",
+      },
+      {
+        type: "ul",
+        items: [
+          "A repeat client has two or more unpaid invoices and may have lost track of them.",
+          "You bill the same client every week or month, such as lawn care or cleaning, and they like one monthly summary.",
+          "The client's accounting team asks for a statement to reconcile payments before they pay.",
+          "Some payments were partial and you want to show what has been applied and what remains.",
+          "You are about to send a firm overdue notice and want to show every open invoice in one place.",
+        ],
+      },
+      { type: "h2", text: "What goes on a statement of account?" },
+      {
+        type: "ul",
+        items: [
+          "Your business name and contact details, and the client's name.",
+          "The statement date and the period it covers.",
+          "Each invoice: number, date, due date, and amount.",
+          "Each payment or credit received, with its date.",
+          "The total balance due, and how much of it is overdue.",
+          "Payment instructions and a contact for questions.",
+        ],
+      },
+      { type: "h3", text: "Example: a monthly statement for a repeat client" },
+      {
+        type: "table",
+        head: ["Date", "Description", "Charges", "Payments", "Balance"],
+        rows: [
+          ["Nov 1", "Invoice 0101: weekly lawn care, October", "$320.00", "", "$320.00"],
+          ["Nov 9", "Payment received (thank you)", "", "$320.00", "$0.00"],
+          ["Nov 15", "Invoice 0108: fall cleanup", "$275.00", "", "$275.00"],
+          ["Nov 22", "Invoice 0112: mulch and delivery", "$180.00", "", "$455.00"],
+          ["Nov 30", "Partial payment on 0108", "", "$100.00", "$355.00"],
+          ["", "Balance due (Invoice 0108: $175.00 overdue, 0112: $180.00)", "", "", "$355.00"],
+        ],
+      },
+      {
+        type: "p",
+        text: "The client can see at a glance that $355.00 is outstanding, which invoices make it up, and that their $100 partial payment was credited. That clarity is often what gets a stalled payment moving.",
+      },
+      { type: "h2", text: "Does a statement replace an invoice for tax or record-keeping?" },
+      {
+        type: "p",
+        text: "No. Each sale should have its own invoice, because that is the document that records what was sold, when, and for how much. A statement is a convenience summary of those invoices. Keep both: the invoices as your sales records, and statements as a handy reconciliation trail. Rules on what an invoice must contain vary by country and state, so check with your accountant or tax authority for your situation.",
+      },
+      { type: "h2", text: "How is a statement different from a receipt or a reminder?" },
+      {
+        type: "table",
+        head: ["Document", "Question it answers"],
+        rows: [
+          ["Invoice", "What do you owe me for this job?"],
+          ["Statement", "What is your total balance with me right now?"],
+          ["Receipt", "Did you receive my payment?"],
+          ["Payment reminder", "Have you forgotten about invoice #X?"],
+        ],
+      },
+      {
+        type: "p",
+        text: "A reminder points at a single invoice. A statement shows the whole account. If a client has only one overdue invoice, a reminder is enough. With several open invoices, a statement is clearer than three separate nudges.",
+      },
+      { type: "h2", text: "What should you say when you send a statement?" },
+      {
+        type: "template",
+        label: "Email or message",
+        text: "Hi [Name], here is your account statement through [Nov 30]. The current balance is [$355.00], of which [$175.00] is past due. The invoices are listed with their numbers so you can match them to your records. Let me know if anything looks off — otherwise, payment details are at the bottom. Thank you!",
+      },
+      { type: "h2", text: "How to keep statements accurate" },
+      {
+        type: "ol",
+        items: [
+          "Give every invoice a unique, sequential number so each line on the statement is easy to find.",
+          "Record every payment on the day it arrives, including partial payments.",
+          "Mark invoices paid as soon as the money lands, so the balance is always current.",
+          "Send the statement on a fixed day each month so clients expect it.",
+          "Fix errors with a credit entry instead of rewriting an old invoice.",
+        ],
+      },
+      { type: "h2", text: "How often should you send a statement?" },
+      {
+        type: "p",
+        text: "Monthly is the common rhythm for clients you bill regularly, because it matches how most businesses close their books. Send it a few days before month end so the client can schedule payment, or right after, so the period is complete. For a client with one overdue invoice, skip the statement and send a reminder instead. For a client with three or more open invoices, send one as soon as the oldest becomes overdue.",
+      },
+      { type: "h2", text: "Common mistakes with statements" },
+      {
+        type: "ul",
+        items: [
+          "Sending a statement for a job you never invoiced. Invoice first, so the client has a numbered bill to approve.",
+          "Forgetting to apply a partial payment, which makes the balance wrong and starts an argument.",
+          "Listing invoices without their numbers, so the client can't match them to their own records.",
+          "Mixing up due dates. Show the due date for each invoice so overdue amounts are obvious.",
+          "Adding new charges on a statement. Late fees and new work belong on an invoice of their own.",
+        ],
+      },
+      {
+        type: "tip",
+        text: "Treat the statement as a friendly, factual summary. Clients pay faster when it reads as 'here is where we stand' than when it reads as a demand.",
+      },
+      { type: "h2", text: "How Invoiceflint handles invoices and statements" },
+      {
+        type: "p",
+        text: "In Invoiceflint, each job gets its own invoice, sent by link, email, WhatsApp, or PDF. You see a notification when the client opens it, and you mark it paid when the money arrives. The app keeps a client list with each client's balance, so you can see who owes what, and Pro lets you export client statements as CSV or PDF to share or send to your accountant. Invoiceflint is free to download; sending requires Pro, which starts with a free trial.",
       },
     ],
   },
