@@ -2540,7 +2540,30 @@ export const TRADES: Trade[] = [
       },
     ],
     guides: ["how-to-ask-for-a-deposit", "how-to-write-an-estimate", "invoice-payment-terms"],
-    dateModified: "2026-10-31",
+    templateDetail: {
+      lineItems: [
+        { item: "Per-guest food by course or package", note: "Bill the confirmed headcount times the per-guest price, with the menu or package named, such as 'Plated dinner, three courses'." },
+        { item: "Appetizers, stations, and bar packages", note: "Give passed hors d'oeuvres, food stations, and bar service their own lines so the client can see what each part of the event costs." },
+        { item: "Event staff", note: "Show servers, bartenders, and a captain by number of staff and hours, for example '6 servers × 5 hours'." },
+        { item: "Rentals", note: "List linens, china, glassware, and equipment separately from food, since they're often taxed differently and billed at cost plus a markup." },
+        { item: "Delivery, setup, and breakdown", note: "Add a delivery or travel line for drop-off orders, and a setup and cleanup line for staffed events." },
+        { item: "Service charge and gratuity", note: "Keep any service charge and any tip as separate lines, and say what the service charge covers." },
+        { item: "Deposit received", note: "Show the deposit as a credit, referencing the deposit invoice, so the balance due is obvious." },
+      ],
+      rates: {
+        summary:
+          "Catering prices vary widely by format and city. One 2026 guide puts the range at about $15 per person for basic drop-off service up to $250 or more for high-end multi-course plated dinners, with staffed buffets around $45 to $85 per person. Other 2026 guides give lower buffet figures, and quotes commonly leave out tax, gratuity, and rentals. These are vendor-published guides, not independent surveys, so price from your own food and labor costs and your local market.",
+        asOf: "December 2026",
+        source: { label: "Tastefully Yours: catering prices per person in 2026", url: "https://tastefullyyours.com/catering-prices-per-person/" },
+      },
+      mustShow: [
+        "The event date, time, and venue, plus the confirmed guest count and the date it was locked.",
+        "Whether per-guest prices include staff, delivery, and rentals, so clients can compare your quote fairly.",
+        "Service charge and gratuity on separate lines, with a note on what the service charge covers.",
+        "The deposit already paid, the balance due, and the date the balance is due before the event.",
+      ],
+    },
+    dateModified: "2026-12-03",
   },
   {
     slug: "web-developers",
