@@ -747,14 +747,19 @@ export const GUIDES: Guide[] = [
     description:
       "An invoice asks for payment; a receipt confirms it. See what each one includes, when to send it, and whether your business needs both documents.",
     datePublished: "2026-10-31",
-    dateModified: "2026-10-31",
+    dateModified: "2026-12-04",
     related: ["estimate-vs-invoice", "invoice-vs-bill", "invoice-vs-statement", "invoice-vs-purchase-order"],
     trades: ["cleaners", "handymen", "pet-groomers", "auto-mechanics"],
     body: [
       {
         type: "p",
-        text: "Invoices and receipts look similar and both record a sale, but they sit on opposite sides of the payment. An invoice is sent before payment to ask for it; a receipt is sent after payment to confirm it.",
+        text: "An invoice asks a client to pay; a receipt confirms that they did. An invoice is sent before payment and shows the amount owed and the due date, while a receipt is sent after payment and shows the amount received, the date, and the payment method.",
       },
+      {
+        type: "p",
+        text: "The two documents look alike and both record a sale, so they are easy to mix up. This guide shows the differences side by side, walks through one job from invoice to receipt with real numbers, and covers the common cases: cash, partial payments, and clients who ask for a receipt.",
+      },
+      { type: "h2", text: "What is the difference between an invoice and a receipt?" },
       {
         type: "table",
         head: ["", "Invoice", "Receipt"],
@@ -763,9 +768,11 @@ export const GUIDES: Guide[] = [
           ["When it's sent", "Before the client pays", "After the client pays"],
           ["Key details", "Amount owed, due date, payment terms", "Amount paid, payment date, payment method"],
           ["What it shows", "Money owed to you", "Money received by you"],
+          ["Who needs it", "You, to get paid", "The client, as proof of payment"],
+          ["Can it be partial?", "Yes, with a balance due", "Yes, one receipt per payment"],
         ],
       },
-      { type: "h2", text: "What an invoice includes" },
+      { type: "h2", text: "What does an invoice include?" },
       {
         type: "ul",
         items: [
@@ -775,7 +782,7 @@ export const GUIDES: Guide[] = [
           "Tax, the total due, the due date, and how to pay.",
         ],
       },
-      { type: "h2", text: "What a receipt includes" },
+      { type: "h2", text: "What does a receipt include?" },
       {
         type: "ul",
         items: [
@@ -783,21 +790,75 @@ export const GUIDES: Guide[] = [
           "The amount paid and the date it was paid.",
           "The payment method, such as card, cash, or bank transfer.",
           "What the payment was for.",
+          "Your business name and contact details.",
         ],
       },
-      { type: "h2", text: "Do you need both?" },
+      { type: "h2", text: "What does one job look like from invoice to receipt?" },
       {
         type: "p",
-        text: "For many small businesses, a paid invoice is enough of a record. But clients claiming the cost as a business expense, or paying in cash, often ask for a receipt. A simple approach: when payment arrives, mark the invoice as paid and send the client a copy that shows it's been settled.",
+        text: "Say you fix a leaking kitchen faucet. You finish the job and send the invoice the same day, with payment due in 14 days. This is the invoice:",
       },
-      { type: "h2", text: "Invoice vs. estimate vs. receipt" },
+      {
+        type: "table",
+        head: ["Invoice INV-0042", "Qty", "Rate", "Amount"],
+        rows: [
+          ["Faucet repair labor", "1.5 hrs", "$80.00", "$120.00"],
+          ["Replacement cartridge", "1", "$35.00", "$35.00"],
+          ["Subtotal", "", "", "$155.00"],
+          ["Sales tax (8% on parts only)", "", "", "$2.80"],
+          ["Total due (net 14 days)", "", "", "$157.80"],
+        ],
+      },
+      {
+        type: "p",
+        text: "(The tax line is an example. Whether labor is taxable depends on your state, so check the rules where you work.) Nine days later the client pays by card. Now you send the receipt, which restates what was paid and when, and points back to the invoice:",
+      },
+      {
+        type: "template",
+        label: "Receipt message",
+        text: "Hi [Name], thanks for your payment. This is your receipt:\nReceipt for invoice INV-0042\nPaid: $157.80 on [date] by [card / cash / bank transfer]\nFor: faucet repair at [address]\nBalance due: $0.00\nThanks again, and let me know if anything else comes up. [Your business name]",
+      },
+      {
+        type: "p",
+        text: "The invoice number appears on both documents. That is what lets you, the client, and an accountant match the payment to the work later.",
+      },
+      { type: "h2", text: "Do you need both an invoice and a receipt?" },
+      {
+        type: "p",
+        text: "For many small businesses, a paid invoice is enough of a record. But clients claiming the cost as a business expense, or paying in cash, often ask for a receipt. A simple approach: when payment arrives, mark the invoice as paid and send the client a copy that shows it has been settled.",
+      },
+      { type: "h2", text: "What if the client pays in cash or in parts?" },
       {
         type: "ul",
         items: [
-          "Estimate: before the work — what it will probably cost.",
-          "Invoice: after the work is agreed or done — what the client owes.",
-          "Receipt: after payment — proof the client paid.",
+          "Cash: give a receipt on the spot, because nothing else documents that you were paid. Keep a copy for your own books.",
+          "Deposit: issue a receipt for the deposit, and show it as a credit on the final invoice so the client sees the remaining balance.",
+          "Installments: one receipt per payment, each noting the amount paid and the balance still due.",
+          "Overpayment or refund: note it on the receipt and in your records so the totals still add up.",
         ],
+      },
+      { type: "h2", text: "Is a receipt the same as a proof of payment?" },
+      {
+        type: "p",
+        text: "Often, yes. A receipt is the document most people mean by proof of payment, but a bank or card statement line, or a payment app confirmation, can also prove money moved. A receipt adds the detail those lack: what the payment was for and which invoice it settled.",
+      },
+      { type: "h2", text: "How do invoices, estimates, and receipts fit together?" },
+      {
+        type: "ul",
+        items: [
+          "Estimate: before the work, what it will probably cost.",
+          "Invoice: after the work is agreed or done, what the client owes.",
+          "Receipt: after payment, proof the client paid.",
+        ],
+      },
+      {
+        type: "tip",
+        text: "Keep invoice and receipt numbers consistent. Reusing the invoice number on the receipt is the easiest way to avoid mismatches at tax time.",
+      },
+      { type: "h2", text: "How Invoiceflint handles invoices and payments" },
+      {
+        type: "p",
+        text: "In Invoiceflint you can record payments as money arrives and see the balance due for every client, and each invoice moves through Draft, Sent, Viewed, and Paid so you can tell at a glance what has been settled. Clients open the invoice in a web browser and can download a PDF without installing an app, which gives them a copy to keep once it is paid.",
       },
     ],
   },
