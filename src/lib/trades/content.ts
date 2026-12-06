@@ -1480,7 +1480,32 @@ export const TRADES: Trade[] = [
       },
     ],
     guides: ["get-paid-faster-as-a-freelancer", "how-to-invoice-a-client", "invoice-payment-terms"],
-    dateModified: "2026-10-31",
+    templateDetail: {
+      lineItems: [
+        { item: "Project fee or deposit", note: "The agreed fixed price or the upfront share, with the project name and the scope it covers." },
+        { item: "Hourly work", note: "Hours worked with a short description of the task and your hourly rate, for open-ended or support work." },
+        { item: "Day rate", note: "Full or half days listed by date, useful for on-site or workshop-style engagements." },
+        { item: "Revision rounds beyond the agreed number", note: "Extra rounds as their own line, referencing how many rounds the quote included." },
+        { item: "Rush fee", note: "A clearly labeled surcharge for a shortened deadline, agreed before work began." },
+        { item: "Expenses and software costs", note: "Stock assets, fonts, plugins, and travel passed through at cost, listed apart from your fees." },
+        { item: "Monthly retainer", note: "The fixed monthly fee with the month named and the hours or deliverables it includes." },
+      ],
+      rates: {
+        summary:
+          "There is no single authoritative freelance rate: published averages come from commercial rate sites and disagree widely, and rates vary by field, experience, and region, so set yours from your own market and costs. One cost every U.S. freelancer should price in is self-employment tax, which the IRS lists at 15.3% (12.4% Social Security plus 2.9% Medicare) and which applies once net self-employment earnings reach $400.",
+        asOf: "December 2026",
+        source: { label: "IRS: Self-employment tax (Social Security and Medicare taxes)", url: "https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes" },
+      },
+      mustShow: [
+        "Your name or business name and the client's legal name, so the invoice works as a record for both sides.",
+        "The project or period covered, with hours or deliverables per line.",
+        "Billable expenses separated from your fees.",
+        "A due date and the payment methods you accept.",
+        "Late-fee terms, if you charge them and the client agreed in advance.",
+        "Your tax ID or business details if the client needs them to file a 1099.",
+      ],
+    },
+    dateModified: "2026-12-06",
   },
   {
     slug: "auto-mechanics",
