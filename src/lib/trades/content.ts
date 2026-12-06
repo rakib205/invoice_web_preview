@@ -2683,7 +2683,32 @@ export const TRADES: Trade[] = [
       },
     ],
     guides: ["how-to-ask-for-a-deposit", "invoice-payment-terms", "get-paid-faster-as-a-freelancer"],
-    dateModified: "2026-10-31",
+    templateDetail: {
+      lineItems: [
+        { item: "Project deposit", note: "The upfront percentage that starts the work, with the project name and the milestone schedule it belongs to." },
+        { item: "Milestone payment", note: "A line naming the milestone, such as design approved or site built, and what was delivered." },
+        { item: "Hourly development or support", note: "Hours worked with a short description and your hourly rate, for ongoing work and small fixes." },
+        { item: "Out-of-scope change request", note: "Each approved change on its own line, referencing the change request number or the accepted estimate." },
+        { item: "Domain, plugin, and license costs", note: "Pass-through costs at cost or with your agreed markup, with the period they cover." },
+        { item: "Hosting and maintenance retainer", note: "The monthly fee with the month named in the description and what the retainer includes." },
+        { item: "Launch and handover", note: "The final milestone line, due on go-live, with any ownership transfer clause noted." },
+      ],
+      rates: {
+        summary:
+          "The U.S. Bureau of Labor Statistics reports a 2025 median pay of $99,520 a year, about $47.85 an hour, for web developers and digital designers. That is a salary benchmark for the occupation, not a freelance rate: freelancers cover their own taxes, tools, and unbilled time, and rates vary by specialty, so set yours from your market and the value you deliver.",
+        asOf: "December 2026",
+        source: { label: "U.S. Bureau of Labor Statistics: Web Developers and Digital Designers", url: "https://www.bls.gov/ooh/computer-and-information-technology/web-developers.htm" },
+      },
+      mustShow: [
+        "The project name and which milestone or period this invoice covers.",
+        "What was delivered, so the client can approve it against the spec.",
+        "Out-of-scope work as separate lines that reference the change request.",
+        "Pass-through costs such as domains and licenses, listed apart from your fees.",
+        "The hosting or maintenance period being billed.",
+        "A due date, payment methods, and when code and design ownership transfers.",
+      ],
+    },
+    dateModified: "2026-12-05",
   },
 ];
 
