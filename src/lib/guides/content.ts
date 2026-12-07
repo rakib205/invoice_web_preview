@@ -36,6 +36,148 @@ export type Guide = {
 
 export const GUIDES: Guide[] = [
   {
+    slug: "how-much-to-charge-for-handyman-work",
+    title: "How Much to Charge for Handyman Work (2026 Rates)",
+    description:
+      "Handyman rates run about $50–$150 per hour, with flat prices for common jobs. See 2026 rates, minimums, and a sample invoice to price your work.",
+    datePublished: "2026-12-07",
+    dateModified: "2026-12-07",
+    related: ["how-to-write-an-estimate", "how-to-invoice-labor-and-materials", "how-much-to-charge-for-lawn-mowing"],
+    trades: ["handymen", "carpenters", "contractors"],
+    body: [
+      {
+        type: "p",
+        text: "Handyman labor typically runs $50 to $150 per hour in the US, according to Angi's 2026 pricing data, and many handymen charge a flat price for well-defined jobs instead. Independent handymen usually land at the lower end of that range, and companies with employees, insurance, and overhead charge more.",
+      },
+      {
+        type: "p",
+        text: "Those are national benchmarks, not your price. Below are 2026 hourly and flat-rate ranges, how minimum charges work, a formula for setting your own rate, a sample invoice, and a message to send customers. Figures are as of December 2026 and vary a lot by city.",
+      },
+      { type: "h2", text: "What is the average handyman hourly rate?" },
+      {
+        type: "p",
+        text: "Published 2026 sources disagree, so use them as a range rather than a rule. Most are written by software vendors and trade blogs, not government data.",
+      },
+      {
+        type: "table",
+        head: ["Source (2026)", "What it reports"],
+        rows: [
+          ["Angi", "$50–$150 per hour nationally; average project cost about $407 across 103,764 verified projects; most handymen have a minimum call-out fee that covers the first hour"],
+          ["Housecall Pro", "Hourly and flat-rate pricing guide; recommends billing costly parts separately"],
+          ["Trade blogs (various)", "Independents often cited at roughly $50–$80 per hour and handyman companies at $75–$125 per hour"],
+        ],
+      },
+      {
+        type: "p",
+        text: "Location is the biggest swing factor. Several guides note that high-cost states such as California, New York, Massachusetts, Connecticut, and Hawaii have the highest handyman rates, and emergency or same-day work is often quoted at $120 to $200 per hour.",
+      },
+      { type: "h2", text: "How much should I charge for common handyman jobs?" },
+      {
+        type: "p",
+        text: "For jobs you can predict, a flat price is easier for customers to approve than an open-ended hourly rate. These ranges are pulled from 2026 guides and differ by source, so check them against local competitors:",
+      },
+      {
+        type: "table",
+        head: ["Job", "Typical flat price (labor)", "Note"],
+        rows: [
+          ["TV mounting", "$75–$250", "Sources range from $75–$200 to $120–$250; wiring, in-wall cable runs, and the bracket cost extra"],
+          ["Faucet replacement", "$100–$300", "Angi cites $100–$300; one guide goes up to $800 when parts and complex plumbing are included"],
+          ["Drywall patch", "$75–$250", "Only one source gives a figure; depends on hole size, texture matching, and painting"],
+          ["Minimum service call", "$75–$200", "Typically one to two hours of labor"],
+        ],
+      },
+      { type: "h2", text: "Should I charge hourly or a flat rate?" },
+      {
+        type: "table",
+        head: ["Method", "Best for", "Watch out for"],
+        rows: [
+          ["Flat rate", "Repeatable jobs like mounting a TV, swapping a faucet, or hanging a door", "Underquoting a job that hides problems behind a wall"],
+          ["Hourly", "Open-ended repairs, punch lists, and troubleshooting", "Customers watching the clock; you earn less as you get faster"],
+          ["Hourly with a minimum", "Small one-off visits", "Make the minimum clear before you arrive"],
+        ],
+      },
+      {
+        type: "p",
+        text: "A common approach is a flat price for jobs you have done many times, hourly for anything uncertain, and a minimum charge on every visit.",
+      },
+      { type: "h2", text: "How do I work out my own handyman rate?" },
+      {
+        type: "p",
+        text: "Start with your costs, not the market. One widely shared formula is (monthly expenses + the income you want) divided by billable hours. The numbers below are examples; use yours:",
+      },
+      {
+        type: "ol",
+        items: [
+          "Add your monthly business costs: vehicle, tools, insurance, phone, software. Example: $1,800.",
+          "Add the pay you want after those costs. Example: $5,000.",
+          "Estimate billable hours. You will not bill every hour you work, because driving, quoting, and buying materials take time. Example: 100 billable hours a month.",
+          "Divide: ($1,800 + $5,000) ÷ 100 = $68 per hour.",
+          "Compare with local rates. $68 sits inside the $50–$150 national range and near the independent range of roughly $50–$80, so it is realistic.",
+        ],
+      },
+      {
+        type: "tip",
+        text: "Many handymen charge a trip fee or a minimum of one to two hours. Short jobs still cost you drive time and setup, so state the minimum in your quote.",
+      },
+      { type: "h2", text: "How do I charge for materials?" },
+      {
+        type: "p",
+        text: "List materials on their own lines instead of folding them into labor. That makes the invoice easier to trust and harder to dispute. Many handymen add a markup to cover shopping time and the risk of returns; one 2026 worked example applies 30% to a $40 bracket, but there is no standard figure, so set a markup you can explain. Keep receipts for anything costly. Our guide on invoicing labor and materials shows how to lay this out.",
+      },
+      { type: "h2", text: "What does a handyman invoice look like?" },
+      {
+        type: "p",
+        text: "Here is an example invoice for a half-day job. The prices are illustrative:",
+      },
+      {
+        type: "table",
+        head: ["Item", "Qty", "Rate", "Amount"],
+        rows: [
+          ["Mount 55-inch TV on wall, hide cable in wall", "1", "$150.00", "$150.00"],
+          ["Replace kitchen faucet (labor)", "1", "$140.00", "$140.00"],
+          ["Patch and prime drywall hole, hallway", "1", "$95.00", "$95.00"],
+          ["Materials: bracket, cable kit, patch compound (at cost + 30%)", "1", "$78.00", "$78.00"],
+          ["Total due within 7 days", "", "", "$463.00"],
+        ],
+      },
+      { type: "h2", text: "How do I quote a handyman job to a customer?" },
+      {
+        type: "template",
+        label: "Handyman quote message",
+        text: "Hi [Name], thanks for reaching out. Here is my quote for the work at [address]:\n- [Mount TV and hide cables]: [$150]\n- [Replace kitchen faucet]: [$140] labor, plus the faucet if I supply it\n- Materials billed at cost plus [30]%, with receipts available\nMy minimum for any visit is [$100]. You can review and accept this quote here: [link]. If I find something unexpected once I start, I will tell you before doing extra work.",
+      },
+      { type: "h2", text: "What factors change what I should charge?" },
+      {
+        type: "ul",
+        items: [
+          "Where you work: rates in large coastal cities run well above rural areas, so look at what local handymen post, not just national averages.",
+          "Job complexity: a job that needs special tools, a ladder, or working in a tight space deserves a higher price than a simple swap.",
+          "Licensing limits: many states restrict how much electrical, plumbing, or structural work an unlicensed handyman can do or bill for, so check your state's rules before quoting those jobs.",
+          "Urgency: same-day and emergency calls are often priced at a premium, commonly $120 to $200 per hour in 2026 guides.",
+          "Customer type: landlords and property managers who send repeat work may get a small discount in return for steady volume.",
+          "Your insurance and warranty: if you stand behind your work, that cost belongs in your rate.",
+        ],
+      },
+      { type: "h2", text: "What should a handyman invoice include?" },
+      {
+        type: "ul",
+        items: [
+          "Your business name, contact details, and a unique invoice number.",
+          "The customer's name and the address where the work was done.",
+          "The date of service and a plain description of each job.",
+          "Labor and materials on separate lines, with your hourly rate or flat price shown.",
+          "Sales tax if your state taxes repair labor or materials, which differs by state. Check with your state's tax agency.",
+          "A due date and how the customer can pay.",
+        ],
+      },
+      { type: "h2", text: "How Invoiceflint helps with handyman invoices" },
+      {
+        type: "p",
+        text: "In Invoiceflint, you can save your common jobs, such as TV mounting, faucet swaps, and your minimum call-out, as items with your own rates. Then build a quote or invoice from your phone in a few taps. Send it as a link, by email, or on WhatsApp; the customer can view or accept it in a web browser without installing an app, and an accepted estimate converts to an invoice with one tap. You get a notification when it is opened, and Invoiceflint Pro can send automatic email reminders when payment runs late.",
+      },
+    ],
+  },
+  {
     slug: "how-to-invoice-a-client",
     title: "How to Invoice a Client: A Step-by-Step Guide",
     description:
@@ -557,7 +699,7 @@ export const GUIDES: Guide[] = [
       "What to include in a job estimate, how to price the work, and how to send it so clients say yes. Includes a worked example estimate you can copy.",
     datePublished: "2026-10-31",
     dateModified: "2026-10-31",
-    related: ["estimate-vs-invoice", "how-to-ask-for-a-deposit", "how-much-to-charge-for-house-cleaning", "how-to-invoice-labor-and-materials"],
+    related: ["estimate-vs-invoice", "how-to-ask-for-a-deposit", "how-much-to-charge-for-house-cleaning", "how-much-to-charge-for-handyman-work"],
     trades: ["painters", "contractors", "roofers", "movers"],
     body: [
       {
@@ -916,7 +1058,7 @@ export const GUIDES: Guide[] = [
       "How trades and contractors should list labor and materials on an invoice, how to calculate materials markup, and how to handle tax.",
     datePublished: "2026-10-31",
     dateModified: "2026-10-31",
-    related: ["how-to-write-an-estimate", "how-to-ask-for-a-deposit", "how-to-invoice-a-client", "how-much-to-charge-for-pressure-washing"],
+    related: ["how-to-write-an-estimate", "how-to-ask-for-a-deposit", "how-to-invoice-a-client", "how-much-to-charge-for-handyman-work"],
     trades: ["plumbers", "electricians", "auto-mechanics", "carpenters"],
     body: [
       {
@@ -1351,7 +1493,7 @@ export const GUIDES: Guide[] = [
       "Pressure washing costs about $0.10–$0.50 per sq ft, or $312 for an average house. See 2026 prices, how to set your own rate, and a sample invoice.",
     datePublished: "2026-11-06",
     dateModified: "2026-11-06",
-    related: ["how-to-write-an-estimate", "how-much-to-charge-for-house-cleaning", "how-to-invoice-labor-and-materials", "how-much-to-charge-for-lawn-mowing"],
+    related: ["how-to-write-an-estimate", "how-much-to-charge-for-house-cleaning", "how-to-invoice-labor-and-materials", "how-much-to-charge-for-handyman-work"],
     trades: ["landscapers", "handymen", "cleaners"],
     body: [
       {
@@ -1647,7 +1789,7 @@ export const GUIDES: Guide[] = [
       "Lawn mowing typically costs $43–$70 per visit, or $32–$68 per hour. See 2026 rates by lot size, how to set your price, and a sample invoice.",
     datePublished: "2026-11-18",
     dateModified: "2026-11-18",
-    related: ["how-to-write-an-estimate", "how-much-to-charge-for-pressure-washing", "how-to-invoice-labor-and-materials", "invoice-vs-statement"],
+    related: ["how-to-write-an-estimate", "how-much-to-charge-for-pressure-washing", "how-to-invoice-labor-and-materials", "how-much-to-charge-for-handyman-work"],
     trades: ["landscapers", "handymen", "contractors"],
     body: [
       {
