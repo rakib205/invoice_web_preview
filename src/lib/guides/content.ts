@@ -875,15 +875,22 @@ export const GUIDES: Guide[] = [
     description:
       "When to ask clients for a deposit, how much to charge, what to say, and exactly how to show the deposit as a credit on the final invoice.",
     datePublished: "2026-10-31",
-    dateModified: "2026-10-31",
+    dateModified: "2026-12-11",
     related: ["how-to-write-an-estimate", "invoice-payment-terms", "how-much-to-charge-for-house-cleaning", "how-much-to-charge-for-pressure-washing"],
     trades: ["contractors", "roofers", "caterers", "web-developers"],
     body: [
       {
         type: "p",
-        text: "A deposit protects you from no-shows and unpaid materials, and it filters out clients who aren't serious. Asking for one is normal in most trades and creative work — the key is to ask clearly, early, and in writing.",
+        text: "To ask for a deposit, tell the client before any work starts, in writing, how much you need and why: \"I take a 30% deposit to order materials and hold your start date.\" Then send a separate deposit invoice and don't schedule the job until it's paid."
       },
-      { type: "h2", text: "When to ask for a deposit" },
+      {
+        type: "p",
+        text: "A deposit protects you from no-shows and unpaid materials, and it filters out clients who aren't serious. This guide covers when to ask, how much to ask for, what to say, how to invoice the deposit and credit it on the final bill, and what to do if a client pushes back."
+      },
+      {
+        type: "h2",
+        text: "When should you ask for a deposit?"
+      },
       {
         type: "ul",
         items: [
@@ -891,44 +898,209 @@ export const GUIDES: Guide[] = [
           "You're reserving a date that you'd otherwise sell to someone else, like a wedding or event.",
           "The work is custom and hard to resell if the client walks away.",
           "The project is large or long.",
-          "It's a new client with no payment history.",
-        ],
+          "It's a new client with no payment history."
+        ]
       },
-      { type: "h2", text: "How much should a deposit be?" },
       {
         type: "p",
-        text: "Deposits commonly range from 10% to 50% of the job. Materials-heavy work should at least cover the materials; creative projects often ask for 30–50% upfront; date-based bookings often use a fixed retainer. Some places limit how much a home-improvement contractor can collect upfront — California, for example — so check the rules where you work.",
+        text: "If none of those apply, such as a one-hour repair for a regular customer, you can usually skip it and invoice when the job is done."
       },
-      { type: "h2", text: "What to say" },
+      {
+        type: "h2",
+        text: "How much should a deposit be?"
+      },
+      {
+        type: "p",
+        text: "Deposits commonly range from 10% to 50% of the job. Materials-heavy work should at least cover the materials; creative projects often ask for 30–50% upfront; date-based bookings often use a fixed retainer. Some places limit how much a home-improvement contractor can collect upfront — California, for example — so check the rules where you work."
+      },
+      {
+        type: "table",
+        head: [
+          "Type of work",
+          "Typical deposit",
+          "What it covers"
+        ],
+        rows: [
+          [
+            "Remodel or large repair",
+            "10–33%, or the cost of materials",
+            "Materials and scheduling"
+          ],
+          [
+            "Custom or made-to-order work",
+            "30–50%",
+            "Materials and your time already committed"
+          ],
+          [
+            "Creative project (design, photography, web)",
+            "30–50%",
+            "Kickoff and reserved time"
+          ],
+          [
+            "Event or catering",
+            "Fixed retainer or 25–50%",
+            "Holding the date"
+          ],
+          [
+            "Recurring service (cleaning, lawn care)",
+            "Usually none",
+            "Invoice after each visit"
+          ]
+        ]
+      },
+      {
+        type: "p",
+        text: "These are common ranges, not rules. Pick the number that covers your real up-front costs, then round to something simple the client can say yes to."
+      },
+      {
+        type: "h2",
+        text: "What should you say when you ask for a deposit?"
+      },
+      {
+        type: "p",
+        text: "Keep it short, give one reason, and make the next step obvious. Clients rarely object to a deposit when it's presented as how you work rather than as a request for a favor."
+      },
       {
         type: "template",
         label: "Message after the estimate is approved",
-        text: "Thanks for approving the estimate! To lock in your start date of [date] and order materials, I ask for a [30%] deposit of [amount]. Here's the deposit invoice: [link]. Once it's paid, you're on the schedule.",
+        text: "Thanks for approving the estimate! To lock in your start date of [date] and order materials, I ask for a [30%] deposit of [amount]. Here's the deposit invoice: [link]. Once it's paid, you're on the schedule."
       },
-      { type: "h2", text: "How to invoice a deposit" },
+      {
+        type: "template",
+        label: "Line to put on the estimate itself",
+        text: "Deposit: [30%] ([amount]) is due before work begins and is credited to your final invoice. Remaining balance is due [on completion / within 7 days of completion]."
+      },
+      {
+        type: "h2",
+        text: "How do you invoice a deposit?"
+      },
       {
         type: "ol",
         items: [
           "Send a separate deposit invoice that references the estimate number.",
-          "Record the payment when it arrives.",
+          "Record the payment when it arrives, and note the date and method.",
           "When the job is done, invoice the full amount and subtract the deposit as its own line, referencing the deposit invoice.",
-          "Show the remaining balance due clearly.",
-        ],
+          "Show the remaining balance due clearly."
+        ]
+      },
+      {
+        type: "p",
+        text: "Never just quietly lower the final total. If the deposit isn't shown as a line, the client may not remember paying it, and your books won't match your bank."
       },
       {
         type: "table",
-        head: ["Final invoice line", "Amount"],
-        rows: [
-          ["Kitchen cabinet installation – labor and materials", "$6,000.00"],
-          ["Less deposit received (INV-0042)", "–$1,800.00"],
-          ["Balance due", "$4,200.00"],
+        head: [
+          "Final invoice line",
+          "Amount"
         ],
+        rows: [
+          [
+            "Kitchen cabinet installation – labor and materials",
+            "$6,000.00"
+          ],
+          [
+            "Less deposit received (INV-0042)",
+            "–$1,800.00"
+          ],
+          [
+            "Balance due",
+            "$4,200.00"
+          ]
+        ]
       },
-      { type: "h2", text: "Refundable or non-refundable?" },
+      {
+        type: "h2",
+        text: "Example: deposit, then final invoice, step by step"
+      },
       {
         type: "p",
-        text: "Decide in advance and write it on the estimate. A booking retainer for a date is often non-refundable, while a materials deposit is usually credited to the final bill. Either way, clients accept the policy more readily when they've seen it before paying.",
+        text: "Say a client approves a $6,000 cabinet installation estimate and you ask for 30% up front. Here's the full paper trail:"
       },
+      {
+        type: "table",
+        head: [
+          "Step",
+          "Document",
+          "Amount",
+          "Status"
+        ],
+        rows: [
+          [
+            "1. Estimate approved",
+            "EST-0017",
+            "$6,000.00",
+            "Accepted"
+          ],
+          [
+            "2. Deposit invoice (30%)",
+            "INV-0042",
+            "$1,800.00",
+            "Paid on Dec 1"
+          ],
+          [
+            "3. Work finished Dec 14, final invoice",
+            "INV-0043",
+            "$6,000.00 less $1,800.00 deposit",
+            "$4,200.00 due Dec 21"
+          ]
+        ]
+      },
+      {
+        type: "p",
+        text: "Each document points to the one before it, so anyone reading the file, whether that's the client, a bookkeeper or you next spring, can follow the money."
+      },
+      {
+        type: "h2",
+        text: "Should a deposit be refundable?"
+      },
+      {
+        type: "p",
+        text: "Decide in advance and write it on the estimate. A booking retainer for a date is often non-refundable, while a materials deposit is usually credited to the final bill. Either way, clients accept the policy more readily when they've seen it before paying. If you've already bought materials for a client who then cancels, a clear policy lets you keep what you spent and refund the rest."
+      },
+      {
+        type: "p",
+        text: "Rules about refunds and deposit limits differ by state and by type of work, so check your local requirements before you write a policy."
+      },
+      {
+        type: "h2",
+        text: "What if a client pushes back on a deposit?"
+      },
+      {
+        type: "ul",
+        items: [
+          "Explain the reason: \"The deposit pays for your materials, so I'm not out of pocket if plans change.\"",
+          "Offer a smaller amount, such as the cost of materials only, instead of dropping the deposit altogether.",
+          "Split it: part now, part when materials arrive, the rest on completion.",
+          "Offer a progress schedule for big jobs, with each payment tied to a stage of the work.",
+          "If a client refuses any up-front payment on a custom job, it is reasonable to decline the work."
+        ]
+      },
+      {
+        type: "h2",
+        text: "Mistakes to avoid"
+      },
+      {
+        type: "ul",
+        items: [
+          "Asking verbally and never putting it on an invoice, so there's no record.",
+          "Starting work before the deposit has actually arrived.",
+          "Forgetting to credit the deposit on the final invoice, which causes disputes.",
+          "Using a vague due date. Say exactly when the deposit is due, for example within 3 days of approval.",
+          "Mixing the deposit into the final invoice instead of sending it separately."
+        ]
+      },
+      {
+        type: "tip",
+        text: "Put your deposit policy on every estimate by default. Then it's a standing rule rather than a special request, and no client feels singled out."
+      },
+      {
+        type: "h2",
+        text: "How Invoiceflint handles deposits"
+      },
+      {
+        type: "p",
+        text: "In Invoiceflint you can send an estimate, and the client can accept it online in their browser without installing anything. Create the deposit as its own invoice, send it by link, email, WhatsApp or PDF, and you get a notification when the client opens it. When the money arrives you record the payment, then credit the deposit on the final invoice, for example with a discount line, so the balance due is clear. Invoiceflint doesn't process payments, so your client pays you directly, however you prefer. It's free to download; sending requires Pro, which starts with a free trial."
+      }
     ],
   },
   {
