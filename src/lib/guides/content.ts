@@ -1107,41 +1107,108 @@ export const GUIDES: Guide[] = [
     slug: "how-to-charge-late-fees",
     title: "How to Charge Late Fees on Invoices",
     description:
-      "How to add a late payment fee to your invoices, how much to charge, the wording to use, and how to enforce it without losing the client.",
+      "How to charge late fees on invoices: how much to charge, copy-ready wording, a worked example, and how to enforce it without losing the client.",
     datePublished: "2026-10-31",
-    dateModified: "2026-10-31",
+    dateModified: "2026-12-12",
     related: ["invoice-payment-terms", "how-to-follow-up-on-unpaid-invoice", "get-paid-faster-as-a-freelancer", "how-to-send-an-invoice-on-paypal"],
     trades: ["consultants", "contractors", "cleaners"],
     body: [
       {
         type: "p",
-        text: "A late fee gives clients a reason to pay on time and compensates you when they don't. Used well, it's rarely charged — its main job is to move your invoice up the client's priority list.",
+        text: "You can charge a late fee on an invoice if the client agreed to it in writing before the work started, and if the amount stays within what your state or country allows. The most common setup for US small businesses is a flat fee or a monthly percentage such as 1.5% (about 18% a year), stated on your estimate and repeated on every invoice.",
       },
-      { type: "h2", text: "Agree on it before the work starts" },
       {
         type: "p",
-        text: "A late fee that appears for the first time on an overdue invoice feels like a penalty sprung on the client, and may not be enforceable. Put your late fee policy in your estimate or contract, then repeat it on every invoice.",
+        text: "A late fee gives clients a reason to pay on time and compensates you when they don't. Used well, it's rarely charged. Its main job is to move your invoice up the client's priority list.",
       },
-      { type: "h2", text: "Common late fee structures" },
+      { type: "h2", text: "Can I charge a late fee if it wasn't in my contract?" },
+      {
+        type: "p",
+        text: "It's risky. A late fee that appears for the first time on an overdue invoice feels like a penalty sprung on the client, and it may not be enforceable. Put your late fee policy in your estimate, contract, or terms before the work begins, then repeat it on every invoice so nobody can say they weren't told.",
+      },
+      {
+        type: "p",
+        text: "If you already have an ongoing client and no written policy, add it going forward: send a short message announcing the new terms, get a reply that says \"OK,\" and apply it only to new jobs.",
+      },
+      { type: "h2", text: "What are the common late fee structures?" },
       {
         type: "table",
         head: ["Type", "Example", "Notes"],
         rows: [
-          ["Flat fee", "$25 if payment is more than 15 days late", "Simple and easy to explain"],
-          ["Monthly percentage", "1.5% per month on the overdue balance", "Common with business clients"],
+          ["Flat fee", "$25 if payment is more than 15 days late", "Simple and easy to explain; best for small invoices"],
+          ["Monthly percentage", "1.5% per month on the overdue balance", "Common with business clients; adds up the longer the invoice sits"],
           ["One-time percentage", "5% of the invoice total once overdue", "Scales with the size of the job"],
+          ["Flat fee plus percentage", "$25 once, then 1.5% per month after 30 days", "Discourages short delays and long ones"],
         ],
       },
-      { type: "h2", text: "Check the legal limits" },
+      { type: "h2", text: "How much should a late fee be?" },
       {
         type: "p",
-        text: "Rules on late fees and interest vary by country and state, and often differ for consumers and businesses. In the UK and the EU, businesses have a statutory right to claim interest on late payments from other businesses. In the US, limits are set state by state. If you're unsure, check with a local accountant or lawyer before setting your rate.",
+        text: "A rate of 1.5% per month is widely used by US businesses. It works out to 18% a year, but it is a convention rather than a legal default or limit. Higher rates are more likely to be challenged, and some states treat charges above their interest caps as unlawful. Keep it modest: the goal is on-time payment, not profit.",
       },
-      { type: "h2", text: "Example wording" },
+      {
+        type: "p",
+        text: "Here is what each structure costs the client on a $1,200 invoice that is paid late:",
+      },
+      {
+        type: "table",
+        head: ["Structure", "Paid 20 days late", "Paid 60 days late"],
+        rows: [
+          ["$25 flat fee (after 15 days)", "$25.00", "$25.00"],
+          ["1.5% per month (charged monthly)", "$18.00 (first month)", "$36.00 (two months)"],
+          ["5% one-time", "$60.00", "$60.00"],
+        ],
+      },
+      { type: "h2", text: "What are the legal limits on late fees?" },
+      {
+        type: "p",
+        text: "Rules on late fees and interest vary by country and state, and they often differ for consumers and businesses. In the US, limits are set state by state, and some states cap the interest or fees you can charge. In the UK and the EU, businesses have a statutory right to claim interest on late payments from other businesses. Because the numbers change and the rules differ for consumers, check your own state's or country's official guidance, or ask a local accountant or lawyer, before you set your rate.",
+      },
+      {
+        type: "p",
+        text: "Two habits keep you on safe ground everywhere. First, agree on the fee in writing before the work. Second, add \"or the maximum permitted by law, whichever is lower\" to your wording so a too-high rate doesn't invalidate the whole clause. Avoid charging a fee on top of an earlier fee (compounding) unless your agreement says so clearly.",
+      },
+      { type: "h2", text: "What wording should I use for a late fee?" },
       {
         type: "template",
         label: "On your estimate and invoices",
-        text: "Payment is due within 14 days of the invoice date. Balances unpaid after 30 days incur a late fee of 1.5% per month.",
+        text: "Payment is due within 14 days of the invoice date. Balances unpaid after 30 days incur a late fee of 1.5% per month, or the maximum permitted by law if lower.",
+      },
+      {
+        type: "template",
+        label: "Flat fee version",
+        text: "Payment is due within 14 days of the invoice date. A late fee of $25 applies to any invoice unpaid 15 days after the due date.",
+      },
+      { type: "h2", text: "How do I add a late fee to an invoice?" },
+      {
+        type: "ol",
+        items: [
+          "Check that the fee is in your signed estimate, contract, or written terms.",
+          "Confirm the invoice is actually overdue under those terms (count from the due date, not the invoice date).",
+          "Send a friendly reminder first and note the date the fee will start.",
+          "If the invoice is still unpaid, add the fee as its own line item, such as \"Late fee: 1.5% on $1,200.00, 30 days\", so it's clear and traceable.",
+          "Send the updated invoice with the new total and a fresh due date.",
+        ],
+      },
+      { type: "h2", text: "Worked example: invoice with a late fee" },
+      {
+        type: "p",
+        text: "A cleaner invoices a client $1,200 for a deep clean and move-out service, due in 14 days. The agreed terms: 1.5% per month after 30 days. The client pays on day 52 without a reminder.",
+      },
+      {
+        type: "table",
+        head: ["Line item", "Amount"],
+        rows: [
+          ["Move-out deep clean (original invoice, #1043)", "$1,200.00"],
+          ["Late fee: 1.5% of $1,200.00, one month overdue", "$18.00"],
+          ["Total due", "$1,218.00"],
+        ],
+      },
+      { type: "h2", text: "A message to send before charging the fee" },
+      {
+        type: "template",
+        label: "Overdue reminder, polite but clear",
+        text: "Hi Sam, just a note that invoice #1043 for $1,200.00 was due on Nov 14 and is still open. Per the terms on our estimate, a late fee of 1.5% per month applies after 30 days, which would start on Dec 14. If you've already sent payment, thank you and please ignore this. Otherwise you can pay at the link on the invoice. Thanks!",
       },
       { type: "h2", text: "Should you actually charge it?" },
       {
@@ -1149,8 +1216,24 @@ export const GUIDES: Guide[] = [
         text: "Use judgment. Waiving the fee once for a good client who apologizes builds goodwill; enforcing it consistently for clients who are always late protects your cash flow. What matters most is that the policy is clear, so the conversation is about the agreed terms rather than your feelings.",
       },
       {
+        type: "tip",
+        text: "If you waive a fee, say so in writing (\"I've waived the late fee this time\"). It reminds the client that the policy is real without souring the relationship.",
+      },
+      { type: "h2", text: "What else helps invoices get paid on time?" },
+      {
+        type: "ul",
+        items: [
+          "Shorter terms: net 7 or net 14 instead of net 30 where clients allow it.",
+          "A deposit up front for larger jobs, so the final invoice is smaller.",
+          "Invoices sent the same day the work finishes, while the job is fresh.",
+          "Easy payment: a link or clear instructions for the method the client prefers.",
+          "Reminders before the due date, not only after it.",
+        ],
+      },
+      { type: "h2", text: "How does Invoiceflint help with late payments?" },
+      {
         type: "p",
-        text: "Invoiceflint flags overdue invoices automatically, and Invoiceflint Pro can send email reminders before and after the due date, so most invoices get paid before a late fee ever comes up.",
+        text: "Invoiceflint flags overdue invoices automatically, and you get a notification the moment a client opens an invoice, so you know whether it was seen. Invoiceflint Pro can send automatic email reminders before, on, and after the due date, so most invoices get paid before a late fee ever comes up.",
       },
     ],
   },
