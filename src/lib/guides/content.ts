@@ -36,6 +36,153 @@ export type Guide = {
 
 export const GUIDES: Guide[] = [
   {
+    slug: "how-to-make-an-invoice-in-google-docs",
+    title: "How to Make an Invoice in Google Docs (Free Template)",
+    description:
+      "To make an invoice in Google Docs, build a table of line items and totals. Get the steps, a copy-ready layout, and what Docs can't do for you.",
+    datePublished: "2026-12-14",
+    dateModified: "2026-12-14",
+    related: ["free-invoice-template-vs-app", "how-to-number-invoices", "how-to-invoice-a-client"],
+    trades: ["freelancers", "handymen", "graphic-designers"],
+    body: [
+      {
+        type: "p",
+        text: "To make an invoice in Google Docs, open a blank document, add your business details and a unique invoice number at the top, build a table with columns for description, quantity, rate, and amount, then type the total and your payment terms underneath. Save it as a master copy, and use File > Make a copy for each new client.",
+      },
+      {
+        type: "p",
+        text: "It's free and takes about 15 minutes the first time. The catch is that Google Docs won't add up your totals or number your invoices for you, so every invoice is a little manual work. Below are the steps, a layout you can copy, a worked example, and a plain look at when Docs stops being the right tool.",
+      },
+      { type: "h2", text: "How do you make an invoice in Google Docs step by step?" },
+      {
+        type: "ol",
+        items: [
+          "Create a new document at docs.google.com. If your account's template gallery shows an invoice layout, you can start there; a blank document works just as well and gives you more control.",
+          "Type your business name, address, phone, and email at the top. Add your logo with Insert > Image if you have one.",
+          "Add the word INVOICE, a unique invoice number, the invoice date, and a specific due date.",
+          "Add a Bill To block with your client's name, company, and address or email.",
+          "Insert a table (Insert > Table) with four columns: Description, Qty, Rate, Amount. Make one row per line item, plus a header row.",
+          "Under the table, add Subtotal, Tax if you charge it, and Total due. Do the arithmetic yourself and double-check it.",
+          "Add payment instructions and terms: how to pay, the due date, and any late fee you've agreed on.",
+          "Save the file as a master template. For each job, make a copy, rename it with the invoice number, update the details, and download it as a PDF (File > Download > PDF Document).",
+        ],
+      },
+      { type: "h2", text: "What should a Google Docs invoice include?" },
+      {
+        type: "p",
+        text: "Copy this layout into a blank document and replace the brackets. It covers everything clients and bookkeepers look for.",
+      },
+      {
+        type: "template",
+        label: "Invoice layout to paste into Google Docs",
+        text: "[Your Business Name]\n[Street address, City, State ZIP]\n[Phone] | [Email]\n\nINVOICE #[0042]\nInvoice date: [December 14, 2026]\nDue date: [December 28, 2026]\n\nBill to:\n[Client name]\n[Client company or address]\n\nDescription | Qty | Rate | Amount\n[Service or item] | [1] | [$0.00] | [$0.00]\n\nSubtotal: [$0.00]\nTax ([6]%): [$0.00]\nTotal due: [$0.00]\n\nHow to pay: [bank transfer, Zelle, check payable to...]. Please include invoice #[0042].\nTerms: Payment due within [14] days. [Late fee, if agreed.]",
+      },
+      { type: "h2", text: "What does a finished invoice look like?" },
+      {
+        type: "p",
+        text: "Here's the table section of a freelance designer's invoice. The numbers are an example, not a price guide. Notice that the hours line shows both quantity and rate, so the client can check the math, and that a deposit already paid is subtracted at the bottom.",
+      },
+      {
+        type: "table",
+        head: ["Description", "Qty", "Rate", "Amount"],
+        rows: [
+          ["Logo design, 3 concepts", "1", "$450.00", "$450.00"],
+          ["Revision rounds (hours)", "3", "$60.00", "$180.00"],
+          ["Business card layout", "1", "$120.00", "$120.00"],
+          ["Total", "", "", "$750.00"],
+          ["Deposit received Dec 1", "", "", "-$250.00"],
+          ["Balance due Dec 28, 2026", "", "", "$500.00"],
+        ],
+      },
+      { type: "h2", text: "How do you handle tax, discounts, and deposits?" },
+      {
+        type: "p",
+        text: "Put each one on its own line under the subtotal, in the order the client would calculate it, so the total is easy to verify. Because Docs won't calculate for you, work it out on your phone's calculator and round to the cent.",
+      },
+      {
+        type: "ul",
+        items: [
+          "Tax: show the rate and the amount, for example 'Sales tax (6%): $45.00'. If only parts of the job are taxable, such as materials but not labor, say which. Rules differ by state and country, so check with your tax authority or accountant.",
+          "Discounts: list them as a negative line with a reason, such as 'Repeat-client discount: -$50.00'.",
+          "Deposits: subtract any amount already paid and label the final line Balance due, as in the example above, so the client never pays twice.",
+          "Late fees: only include one if you agreed to it in advance, and state it in the terms line.",
+        ],
+      },
+      { type: "h2", text: "How do you keep Google Docs invoices organized?" },
+      {
+        type: "p",
+        text: "The biggest risk with a document-based system is losing track of who has paid. Two habits fix most of it. First, save every PDF with the invoice number, client, and date in the file name, such as INV-0042 Smith 2026-12-14.pdf, and keep them in one folder per year. Second, keep a simple tracking sheet in Google Sheets with one row per invoice:",
+      },
+      {
+        type: "table",
+        head: ["Column", "Example", "Why it helps"],
+        rows: [
+          ["Invoice #", "0042", "Matches the PDF and the payment memo"],
+          ["Client", "Smith Co.", "Lets you filter by client"],
+          ["Amount", "$750.00", "Feeds your income totals"],
+          ["Date sent / Due date", "Dec 14 / Dec 28", "Shows what's overdue"],
+          ["Status", "Sent, Paid, Overdue", "Tells you who to follow up with"],
+          ["Date paid", "Dec 20", "Gives you records for tax time"],
+        ],
+      },
+      { type: "h2", text: "Is a Google Docs invoice acceptable to clients?" },
+      {
+        type: "p",
+        text: "Yes. Clients care about the information on an invoice, not the software that made it: who billed them, for what, how much, by when, and how to pay. A clean PDF with those details is accepted by most clients. If you're registered for sales tax or VAT, or your client's accounts department has its own requirements, such as a purchase order number, include those details too.",
+      },
+      { type: "h2", text: "Should you use Google Docs or Google Sheets for invoices?" },
+      {
+        type: "p",
+        text: "If you want the totals calculated for you, use Sheets. Sheets supports formulas, so a SUM in the Amount column and a multiplication in each row means you only type quantities and rates. Docs gives you better-looking text and layout, but its tables don't calculate, so you add everything by hand.",
+      },
+      {
+        type: "table",
+        head: ["", "Google Docs", "Google Sheets"],
+        rows: [
+          ["Totals calculated automatically", "No", "Yes, with formulas"],
+          ["Layout and text formatting", "Easier", "Fiddlier, built on cells"],
+          ["Risk of math mistakes", "Higher", "Lower, if formulas are set up correctly"],
+          ["Best for", "Occasional invoices with a few lines", "Invoices with many lines or tax"],
+        ],
+      },
+      { type: "h2", text: "What are the downsides of invoicing in Google Docs?" },
+      {
+        type: "p",
+        text: "Docs is a word processor, not an invoicing tool, so a few jobs stay manual. For one or two invoices a month, that's fine. As the count grows, these gaps add up:",
+      },
+      {
+        type: "ul",
+        items: [
+          "No automatic numbering. You change the invoice number by hand each time, and it's easy to skip or repeat one. Our guide to numbering invoices shows a format that avoids this.",
+          "No payment tracking. Nothing tells you which invoices are paid, unpaid, or overdue unless you keep a separate list.",
+          "No view notifications. You won't know if the client opened the PDF you emailed.",
+          "No reminders. Following up on late invoices is on you.",
+          "Easy to edit the wrong file. Reusing one master file can leave a previous client's details or amounts in a new invoice.",
+        ],
+      },
+      { type: "tip", text: "Before you send, check three things: the invoice number is new, the client's name is correct, and the total matches the line items. These three slips cause most of the awkward follow-up emails." },
+      { type: "h2", text: "How do you send a Google Docs invoice?" },
+      {
+        type: "p",
+        text: "Download the finished invoice as a PDF so the layout can't shift and the client can't accidentally edit it, then attach it to an email or share it by text. Don't send a link to the editable Doc itself. Here's a short message you can reuse:",
+      },
+      {
+        type: "template",
+        label: "Email or text to send with the PDF",
+        text: "Hi [Name], thanks for [the project / having us out]. Invoice #[0042] for [$500.00] is attached, due [December 28]. You can pay by [method] — details are at the bottom of the invoice. Please include the invoice number with your payment. Let me know if you have any questions!",
+      },
+      { type: "h2", text: "How does Invoiceflint compare with a Google Docs invoice?" },
+      {
+        type: "p",
+        text: "If a Docs template is working for you, keep using it. If you're tired of retyping details and adding up totals, Invoiceflint is a free-to-download iPhone and Android app that does those parts for you. You enter line items, quantities, rates, and tax, and it calculates the totals and handles invoice numbers. You then send the invoice as a link, by email, on WhatsApp, or as a PDF. Clients open it in any browser without installing anything, you get a push notification when they view it, and each invoice moves through Draft, Sent, Viewed, and Paid so you can see who owes you at a glance.",
+      },
+      {
+        type: "p",
+        text: "You can create and preview unlimited invoices for free. Pro adds unlimited sending, all 14 templates, automatic payment reminders, signatures, and attachments. If you want to try the format first, the free invoice generator and trade-specific templates on this site follow the same layout as the one above.",
+      },
+    ],
+  },
+  {
     slug: "how-much-to-charge-for-handyman-work",
     title: "How Much to Charge for Handyman Work (2026 Rates)",
     description:
@@ -184,7 +331,7 @@ export const GUIDES: Guide[] = [
       "Learn how to invoice a client step by step: what to include, how to send it from your phone, and how to follow up so you get paid on time.",
     datePublished: "2026-06-01",
     dateModified: "2026-12-13",
-    related: ["invoice-payment-terms", "how-to-follow-up-on-unpaid-invoice", "can-you-send-an-invoice-through-zelle-venmo-cash-app", "how-to-number-invoices"],
+    related: ["invoice-payment-terms", "how-to-follow-up-on-unpaid-invoice", "can-you-send-an-invoice-through-zelle-venmo-cash-app", "how-to-make-an-invoice-in-google-docs"],
     trades: ["freelancers", "handymen", "consultants"],
     body: [
       {
@@ -573,7 +720,7 @@ export const GUIDES: Guide[] = [
       "Free invoice template or invoice app? Compare cost, time per invoice, and payment tracking, plus a decision table and a checklist for using a template.",
     datePublished: "2026-06-01",
     dateModified: "2026-11-03",
-    related: ["how-to-invoice-a-client", "how-to-number-invoices", "how-to-send-an-invoice-on-whatsapp"],
+    related: ["how-to-invoice-a-client", "how-to-number-invoices", "how-to-send-an-invoice-on-whatsapp", "how-to-make-an-invoice-in-google-docs"],
     trades: ["freelancers", "handymen", "cleaners"],
     body: [
       {
@@ -1634,7 +1781,7 @@ export const GUIDES: Guide[] = [
       "How to number invoices: use a unique, sequential format like INV-0001. See 4 numbering systems with examples and how to fix mistakes or skipped numbers.",
     datePublished: "2026-10-31",
     dateModified: "2026-12-09",
-    related: ["how-to-invoice-a-client", "invoice-vs-receipt", "invoice-payment-terms", "invoice-vs-bill"],
+    related: ["how-to-invoice-a-client", "invoice-vs-receipt", "invoice-payment-terms", "how-to-make-an-invoice-in-google-docs"],
     trades: ["freelancers", "consultants", "contractors", "pest-control"],
     body: [
       {
