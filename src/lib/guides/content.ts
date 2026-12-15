@@ -1557,15 +1557,19 @@ export const GUIDES: Guide[] = [
     slug: "how-to-invoice-labor-and-materials",
     title: "How to Invoice for Labor and Materials (Plus Markup)",
     description:
-      "How trades and contractors should list labor and materials on an invoice, how to calculate materials markup, and how to handle tax.",
+      "How to invoice for labor and materials: itemize each line, price materials with the right markup, and handle tax. Includes a worked example and templates.",
     datePublished: "2026-10-31",
-    dateModified: "2026-10-31",
+    dateModified: "2026-12-15",
     related: ["how-to-write-an-estimate", "how-to-ask-for-a-deposit", "how-to-invoice-a-client", "how-much-to-charge-for-handyman-work"],
     trades: ["plumbers", "electricians", "auto-mechanics", "carpenters"],
     body: [
       {
         type: "p",
-        text: "For plumbers, electricians, contractors, and handymen, almost every invoice combines two things: your time and the stuff you installed. Showing them clearly — and pricing materials properly — makes invoices easier to approve and protects your margin.",
+        text: "To invoice for labor and materials, list your labor on its own lines (hours × rate, or a flat price) and your materials on separate lines with a quantity and unit price, then add tax where it applies. Price materials at your cost plus a markup, such as $200 of parts billed at $250 with a 25% markup, so sourcing time and warranty risk are covered.",
+      },
+      {
+        type: "p",
+        text: "Plumbers, electricians, contractors, and handymen almost always bill both: your time and the things you installed. Showing them clearly makes invoices easier for customers to approve and protects your margin. Below are the three ways to bill labor, how to calculate markup, how to handle customer-supplied parts, a worked invoice with tax, and wording you can copy.",
       },
       { type: "h2", text: "Separate labor from materials" },
       {
@@ -1581,7 +1585,18 @@ export const GUIDES: Guide[] = [
           "Day rate: common for larger projects and crews.",
         ],
       },
-      { type: "h2", text: "How to list materials" },
+      { type: "h2", text: "Which labor billing method should you use?" },
+      {
+        type: "table",
+        head: ["Situation", "Best method", "Why"],
+        rows: [
+          ["Troubleshooting, repairs, or unknown scope", "Hourly", "You can't predict the hours, so the customer pays for the time actually worked."],
+          ["Defined, repeatable job (replace a faucet, install an outlet)", "Flat rate", "Customer knows the price up front, and you keep the gain when you work efficiently."],
+          ["Multi-day project or a crew", "Day rate", "Simple to quote and invoice; avoids tracking every hour per person."],
+          ["Big project with phases", "Flat rate plus deposit and progress invoices", "Spreads cash flow over the job instead of waiting for the end."],
+        ],
+      },
+      { type: "h2", text: "How do you list materials on an invoice?" },
       {
         type: "ul",
         items: [
@@ -1590,7 +1605,7 @@ export const GUIDES: Guide[] = [
           "Keep the supplier receipts in case a customer questions a price.",
         ],
       },
-      { type: "h2", text: "Marking up materials" },
+      { type: "h2", text: "How much should you mark up materials?" },
       {
         type: "p",
         text: "A markup covers the time you spend sourcing, collecting, and storing materials, plus the risk of warrantying them. The price to the customer is your cost × (1 + markup). Markup is not the same as margin: a 25% markup gives a 20% margin.",
@@ -1608,6 +1623,30 @@ export const GUIDES: Guide[] = [
         type: "p",
         text: "Markups vary widely by trade and job size. Pick a policy, apply it consistently, and be ready to explain it if a customer asks.",
       },
+      { type: "h3", text: "Start from the margin you want" },
+      {
+        type: "p",
+        text: "If you know the margin you need, work backward: markup = margin ÷ (1 − margin). A common mistake is to add 30% to cost when you actually wanted a 30% margin, which leaves you short.",
+      },
+      {
+        type: "table",
+        head: ["Margin you want", "Markup to apply", "Cost $100 becomes"],
+        rows: [
+          ["20%", "25.0%", "$125.00"],
+          ["30%", "42.9%", "$142.86"],
+          ["40%", "66.7%", "$166.67"],
+        ],
+      },
+      { type: "h2", text: "What if the customer supplies the materials?" },
+      {
+        type: "p",
+        text: "Bill labor only, and say so on the invoice with a line such as 'Materials supplied by customer'. That avoids disputes if a part fails: you installed it, but you didn't source it. Many tradespeople also state in the estimate that they don't warranty customer-supplied parts. Put that in writing before the job starts.",
+      },
+      { type: "h2", text: "Should you show your markup on the invoice?" },
+      {
+        type: "p",
+        text: "Usually no. Show the final price per item, not your cost plus a percentage. Customers are paying for the part delivered and installed, not for your purchase price. The exception is cost-plus contracts, where the agreement says you bill materials at cost plus a stated percentage. In that case, show the supplier cost and the markup as separate columns or lines, and attach receipts if the customer asks.",
+      },
       { type: "h2", text: "Handling sales tax" },
       {
         type: "p",
@@ -1624,6 +1663,47 @@ export const GUIDES: Guide[] = [
           ["Expansion tank, fittings, and supplies", "1", "$86.40", "$86.40"],
           ["Subtotal", "", "", "$1,610.40"],
         ],
+      },
+      { type: "h3", text: "Adding tax to the example" },
+      {
+        type: "p",
+        text: "Say your area taxes materials at 7% but not labor (an example rate only; check your own rules). Taxable materials are $1,150.00 + $86.40 = $1,236.40, so tax is $86.55. The service call and labor stay untaxed.",
+      },
+      {
+        type: "table",
+        head: ["Line", "Amount"],
+        rows: [
+          ["Labor and service call (not taxed)", "$374.00"],
+          ["Materials (taxed)", "$1,236.40"],
+          ["Tax on materials at 7%", "$86.55"],
+          ["Total due", "$1,696.95"],
+        ],
+      },
+      { type: "h2", text: "What should the line descriptions say?" },
+      {
+        type: "p",
+        text: "Specific wording prevents questions. Say what was done, where, and with what, instead of just 'repair' or 'parts'.",
+      },
+      {
+        type: "template",
+        label: "Line item wording",
+        text: "Labor: Replace 50-gal gas water heater in garage, haul away old unit (3 hrs @ $95/hr)\nMaterial: Rheem 50-gal gas water heater, model as quoted (qty 1)\nMaterial: 2-gal expansion tank, flex connectors, gas fittings, and supplies (qty 1)",
+      },
+      { type: "h2", text: "Common mistakes to avoid" },
+      {
+        type: "ul",
+        items: [
+          "Burying materials in a lump 'job total'. Customers question it, and you can't show what was parts versus time.",
+          "Forgetting small items. Screws, sealant, and fittings add up, so bill a 'shop supplies' line or a small percentage.",
+          "Confusing markup with margin, which quietly cuts your profit.",
+          "Charging more than the estimate without telling the customer first. If extra materials are needed mid-job, get approval and note it on the invoice.",
+          "Not keeping receipts. If a customer or accountant asks, you'll want proof of what you paid.",
+        ],
+      },
+      { type: "h2", text: "How Invoiceflint handles labor and materials" },
+      {
+        type: "p",
+        text: "In Invoiceflint you add each labor and material line as its own item with a quantity and rate, so totals add up automatically. Save repeat items such as your hourly rate or common parts, and reuse your tax presets on every invoice. Invoiceflint Pro supports more than one tax on an invoice. You can start from an estimate, and when the client accepts it online, convert it to an invoice with one tap so the line items carry over. Then send it by link, email, WhatsApp, or PDF, and get a notification when the client opens it.",
       },
     ],
   },
