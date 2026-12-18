@@ -1090,7 +1090,7 @@ export const GUIDES: Guide[] = [
     description:
       "What to include in a job estimate, how to price the work, and how to send it so clients say yes. Includes a worked example estimate you can copy.",
     datePublished: "2026-10-31",
-    dateModified: "2026-10-31",
+    dateModified: "2026-12-17",
     related: ["estimate-vs-invoice", "how-to-ask-for-a-deposit", "how-much-to-charge-for-house-cleaning", "how-much-to-charge-for-handyman-work"],
     trades: ["painters", "contractors", "roofers", "movers"],
     body: [
@@ -1156,9 +1156,85 @@ export const GUIDES: Guide[] = [
           "Follow up once if you haven't heard back within a few days.",
         ],
       },
+      { type: "h2", text: "How do you work out the price, step by step?" },
       {
         type: "p",
-        text: "In Invoiceflint, clients open your estimate from a link and accept or decline it in their browser. You're notified when they view it and when they respond, and an accepted estimate converts to an invoice with one tap.",
+        text: "Here is the same painting job priced from scratch. Pricing from the numbers up, instead of guessing a total, makes it easy to explain every line if the client asks.",
+      },
+      {
+        type: "table",
+        head: ["Step", "Calculation", "Result"],
+        rows: [
+          ["1. Estimate labor hours", "2 painters x 9 hours", "18 hours"],
+          ["2. Price the labor", "18 hours x $45.00 per hour", "$810.00"],
+          ["3. Price the materials", "Paint, primer, tape, and drop cloths, $210.00 plus a 15% markup", "$241.50"],
+          ["4. Add a contingency", "5% of labor and materials for unknowns", "$52.58"],
+          ["5. Add your minimum for travel and setup", "Flat fee", "$40.00"],
+          ["Estimate total (before tax)", "Sum of steps 2 to 5", "$1,144.08"],
+        ],
+      },
+      {
+        type: "p",
+        text: "These rates are made-up round numbers for illustration, not market prices. Use your own hourly rate, your real material costs, and the markup you actually need to cover pickup time and waste.",
+      },
+      { type: "h2", text: "Should you give a fixed price or a range?" },
+      {
+        type: "table",
+        head: ["Situation", "Best format", "Why"],
+        rows: [
+          ["Simple, well-defined job you've done many times", "Fixed price", "Clients like certainty, and you know your costs."],
+          ["Job with hidden conditions (old plumbing, rot, unknown wiring)", "Range, or fixed price plus a stated exclusion", "Protects you if the wall opens up to a surprise."],
+          ["Work billed by time (repairs, maintenance, ongoing help)", "Hourly rate with an estimated number of hours", "The final bill follows the real time spent."],
+          ["Large job in several phases", "Fixed price per phase", "Each phase is approved and invoiced on its own."],
+        ],
+      },
+      { type: "h2", text: "What should the scope of work say?" },
+      {
+        type: "p",
+        text: "The scope is the part that prevents arguments later. Write it so a stranger could tell what is and isn't included. Describe the areas, the number of coats or visits, and the finish or material grade. Then add a short exclusions line, such as \"Furniture moving, wallpaper removal, and repairs beyond minor patching are not included.\"",
+      },
+      { type: "h2", text: "What are the most common estimating mistakes?" },
+      {
+        type: "ul",
+        items: [
+          "Quoting a single lump sum with no breakdown, which invites the client to negotiate the whole number.",
+          "Forgetting your own time: driving to the site, buying materials, and cleanup all take hours.",
+          "Leaving out an expiry date, so a price from months ago is still on the table after material costs change.",
+          "Not saying what happens if the scope grows. A change in scope should mean a written change to the price.",
+          "Skipping the deposit and payment terms, then having to bring up money after the work is done.",
+          "Sending it days late. Clients often hire the first person who gives them a clear number.",
+        ],
+      },
+      { type: "h2", text: "What should you say when you send an estimate?" },
+      {
+        type: "template",
+        label: "Message to send with an estimate",
+        text: "Hi [Client name], thanks for showing me the [job] today. Here's my estimate for [short scope]: [link or attached PDF]. The total is $[amount], valid until [date]. It includes [key inclusions] and doesn't include [key exclusions]. If it looks good, you can approve it right from the link and I'll reserve [start date]. Any questions, just reply here. - [Your name]",
+      },
+      {
+        type: "template",
+        label: "One follow-up, a few days later",
+        text: "Hi [Client name], just checking you got my estimate for [job]. Happy to adjust the scope or materials if that helps with the budget. The price holds until [date]. - [Your name]",
+      },
+      { type: "h2", text: "What happens after the client approves?" },
+      {
+        type: "ol",
+        items: [
+          "Get the approval in writing: a signature, a reply, or an online accept button. Keep it with the estimate.",
+          "Collect the deposit if you asked for one, and confirm the start date.",
+          "Do the work. If the scope changes, write it down and get the new price approved before you continue.",
+          "Turn the approved estimate into an invoice, keeping the same line items, plus any approved changes.",
+          "Send the invoice with clear payment terms, and follow up on the due date if it hasn't been paid.",
+        ],
+      },
+      {
+        type: "tip",
+        text: "Copy the estimate's line items into the invoice exactly. When the two documents match, the client has nothing to question, and you get paid faster.",
+      },
+      { type: "h2", text: "How does Invoiceflint handle estimates?" },
+      {
+        type: "p",
+        text: "In Invoiceflint, you build the estimate from a mobile form with line items, quantities, rates, discounts, and tax, then send it by link, email, WhatsApp, or PDF. Clients open your estimate from a link and accept or decline it in their browser, with no app or account needed. You're notified when they view it and when they respond, and an accepted estimate converts to an invoice with one tap, with the line items and totals carried over. Invoiceflint is free to download, and you can create and preview estimates for free.",
       },
     ],
   },
