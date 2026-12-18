@@ -1010,13 +1010,17 @@ export const GUIDES: Guide[] = [
     description:
       "A simple follow-up schedule for unpaid invoices, plus copy-and-paste reminder messages for email, text, and WhatsApp that stay polite and get results.",
     datePublished: "2026-10-31",
-    dateModified: "2026-10-31",
+    dateModified: "2026-12-18",
     related: ["invoice-payment-terms", "how-to-charge-late-fees", "get-paid-faster-as-a-freelancer", "invoice-vs-statement"],
     trades: ["freelancers", "contractors", "consultants"],
     body: [
       {
         type: "p",
-        text: "Most late invoices aren't refusals — they're forgotten, buried in an inbox, or waiting on someone else's approval. A short, friendly, well-timed reminder fixes most of them. Here's a follow-up schedule that works and the exact messages to send.",
+        text: "To follow up on an unpaid invoice, send a friendly reminder a few days before it's due, another on the due date, and a firmer one at 7 and 14 days overdue, always including the invoice number, the amount, and a link to the invoice. Pick up the phone after the second reminder, and send a formal final notice if it passes 30 days.",
+      },
+      {
+        type: "p",
+        text: "Most late invoices aren't refusals. They're forgotten, buried in an inbox, or waiting on someone else's approval, so a short, well-timed reminder fixes most of them. Below are the schedule, copy-and-paste messages for email and text, a phone script, and what to say when a client gives you a specific excuse.",
       },
       { type: "h2", text: "First, check whether the invoice was opened" },
       {
@@ -1066,6 +1070,63 @@ export const GUIDES: Guide[] = [
         label: "Email",
         text: "Hi [Name], this is a final notice for invoice [INV-0001] for [amount], now [X] days overdue. If payment isn't received by [date], I'll need to [pause further work / refer this to a collections service]. I'd much rather resolve it directly — please get in touch today.",
       },
+      { type: "h2", text: "What should you say when the client gives an excuse?" },
+      {
+        type: "p",
+        text: "Once you follow up, you'll often get a reply instead of a payment. Most replies fall into a handful of patterns, and each has a best next move. The goal is always the same: turn a vague promise into a specific date.",
+      },
+      {
+        type: "table",
+        head: ["What the client says", "What it usually means", "Your best reply"],
+        rows: [
+          ["\"I never got it.\"", "It went to spam, or to the wrong person", "Resend the link right away and ask them to confirm they have it"],
+          ["\"I'll pay it this week.\"", "Good intent, no date", "Thank them and ask for a specific day: \"Great, can I expect it by Friday?\""],
+          ["\"It's with accounts payable.\"", "A company approval process", "Ask for the contact, the invoice or PO number they need, and the payment run date"],
+          ["\"We're waiting on our client to pay us.\"", "A cash-flow problem", "Offer a short payment plan in writing, such as two equal payments"],
+          ["\"I think the amount is wrong.\"", "A real dispute, or a stall", "Ask which line item they question, fix any real error, and reissue the invoice"],
+          ["No reply at all", "Ignoring it, or not seeing messages", "Switch channel: if you emailed, text or call; ask for a reply within two business days"],
+        ],
+      },
+      { type: "h2", text: "What can you say on a phone call?" },
+      {
+        type: "p",
+        text: "A call feels awkward, but it is often the fastest fix. Keep it brief and factual, and end with a date you can write down.",
+      },
+      {
+        type: "template",
+        label: "Phone call script",
+        text: "Hi [Name], it's [your name] from [business]. I'm calling about invoice [INV-0001] for [amount], which was due on [date]. I wanted to check that you received it and see if there's anything holding it up. [Listen.] Thanks. So I can note it down: when can I expect the payment? [Confirm the date.] Great, I'll send you a quick message with the link and the date we agreed.",
+      },
+      { type: "h2", text: "What does a short text or WhatsApp reminder look like?" },
+      {
+        type: "p",
+        text: "Text messages work best when they're short and carry the link, so the client can act in one tap. Skip the long explanation and put the key facts in the first line.",
+      },
+      {
+        type: "template",
+        label: "Text or WhatsApp message",
+        text: "Hi [Name], quick reminder: invoice [INV-0001] for [amount] was due on [date]. Here's the link to view or download it: [link]. Could you let me know when it will be paid? Thank you!",
+      },
+      { type: "h2", text: "What does a follow-up timeline look like in practice?" },
+      {
+        type: "p",
+        text: "Say you finish a bathroom repair on March 1 and send a $640 invoice with net 14 terms, so it's due March 15. Here's how the follow-up could run.",
+      },
+      {
+        type: "table",
+        head: ["Date", "Action", "Result"],
+        rows: [
+          ["Mar 1", "Send invoice INV-0042 for $640 by link", "Client opens it that evening"],
+          ["Mar 12", "Courtesy reminder by text", "Client replies \"thanks, will do\""],
+          ["Mar 15", "Due-date reminder with the link", "No reply"],
+          ["Mar 22", "7-day reminder, then a short call", "Client says the invoice is with their partner; agrees to pay by Mar 25"],
+          ["Mar 25", "Confirmation text with the link", "Paid; you mark the invoice paid"],
+        ],
+      },
+      {
+        type: "p",
+        text: "Nothing here was aggressive. Each message was short, specific, and sent on a schedule, and the call at day seven turned \"soon\" into a date. That's the pattern to repeat.",
+      },
       { type: "h2", text: "Tips for following up" },
       {
         type: "ul",
@@ -1075,6 +1136,29 @@ export const GUIDES: Guide[] = [
           "Use the channel the client actually reads. WhatsApp or a text often gets a faster reply than email.",
           "Pick up the phone after the second reminder — a call resolves most stuck payments.",
           "Pause new work for a client with a significantly overdue balance.",
+        ],
+      },
+      { type: "h2", text: "When should you stop being polite and escalate?" },
+      {
+        type: "p",
+        text: "If an invoice is more than 30 days overdue and the client has ignored reminders, a call, and a final notice, it's time to move from reminders to a formal process. Pause any further work for that client, send a written final notice with a deadline, and keep a record of every message you sent and when.",
+      },
+      {
+        type: "ul",
+        items: [
+          "Keep copies of the signed estimate, the invoice, and your messages. They are your evidence if you need to take further steps.",
+          "A collections service or small claims court may be options, but the rules and limits differ by state and country, so check your local court's official website or ask a local professional before you act.",
+          "Weigh the cost. For a small balance, an agreed payment plan can be worth more than a long dispute.",
+        ],
+      },
+      { type: "h2", text: "How can you avoid chasing invoices in the first place?" },
+      {
+        type: "ul",
+        items: [
+          "Put payment terms and your late-fee policy on the estimate, so the client agrees before the work starts.",
+          "Ask for a deposit on larger jobs, which filters out clients who are slow to pay.",
+          "Send the invoice the same day you finish the job, while the work is fresh.",
+          "Make it easy to pay: include clear payment instructions on the invoice itself.",
         ],
       },
       { type: "h2", text: "Automate the routine reminders" },
