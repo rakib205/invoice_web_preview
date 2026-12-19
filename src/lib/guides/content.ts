@@ -1696,7 +1696,7 @@ export const GUIDES: Guide[] = [
     description:
       "An invoice asks for payment; a receipt confirms it. See what each one includes, when to send it, and whether your business needs both documents.",
     datePublished: "2026-10-31",
-    dateModified: "2026-12-04",
+    dateModified: "2026-12-19",
     related: ["estimate-vs-invoice", "invoice-vs-bill", "invoice-vs-statement", "invoice-vs-purchase-order"],
     trades: ["cleaners", "handymen", "pet-groomers", "auto-mechanics"],
     body: [
@@ -1785,6 +1785,35 @@ export const GUIDES: Guide[] = [
           "Installments: one receipt per payment, each noting the amount paid and the balance still due.",
           "Overpayment or refund: note it on the receipt and in your records so the totals still add up.",
         ],
+      },
+      { type: "h2", text: "Which document should you send in each situation?" },
+      {
+        type: "table",
+        head: ["Situation", "Send this", "Why"],
+        rows: [
+          ["You finished the job and want to be paid", "Invoice", "It states the amount owed and the due date."],
+          ["The client paid by card, transfer, or app", "Receipt (or the invoice marked paid)", "It confirms the amount, date, and method."],
+          ["The client paid cash on the spot", "Receipt, handed over right away", "Cash leaves no bank record on its own."],
+          ["The client paid a deposit", "Receipt for the deposit, then an invoice for the balance", "Each document shows what was paid and what is still owed."],
+          ["The client says they already paid", "Receipt for that payment", "It settles the question and ties the payment to the invoice."],
+          ["The client wants a price before work starts", "Estimate, not an invoice", "Nothing is owed yet."],
+        ],
+      },
+      { type: "h2", text: "What mistakes do people make with invoices and receipts?" },
+      {
+        type: "ul",
+        items: [
+          "Sending a receipt before the money has actually arrived. Wait until the payment clears, especially with checks and bank transfers.",
+          "Leaving the invoice number off the receipt, which makes the payment hard to match to the job later.",
+          "Calling an unpaid invoice a receipt. A document with a balance due is an invoice, whatever the heading says.",
+          "Forgetting to mark partial payments, so the client is unsure how much is still owed.",
+          "Not keeping copies. Save every invoice and receipt in one place so you can find them at tax time.",
+        ],
+      },
+      { type: "h2", text: "Can a paid invoice work as a receipt?" },
+      {
+        type: "p",
+        text: "In many cases, yes. If the invoice is clearly marked paid and shows the payment date, the amount, and the method, it does the same job as a receipt. If a client's accountant or employer asks for a document titled \"receipt,\" send one with the invoice number on it. Requirements differ by country and by who is asking, so when in doubt, ask the client what they need.",
       },
       { type: "h2", text: "Is a receipt the same as a proof of payment?" },
       {
