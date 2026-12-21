@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import ToolPage, { RefTable } from "@/components/ToolPage";
 import DueDateCalculator from "@/components/calculators/DueDateCalculator";
+import DueDatesFromToday from "@/components/calculators/DueDatesFromToday";
 import type { FaqItem } from "@/lib/jsonLd";
 import { pageMetadata } from "@/lib/seo";
 
 const PATH = "/tools/invoice-due-date-calculator";
-const TITLE = "Invoice Due Date Calculator: Net 30, Net 60 & More";
+const TITLE = "Invoice Due Date Calculator: Net 30, 60, 90 From Today";
 const DESCRIPTION =
   "Find an invoice's due date for Net 7, Net 15, Net 30, Net 60, Net 90, or end-of-month terms, and see how many days are left. Free and instant.";
 
@@ -53,6 +54,13 @@ export default function DueDateCalculatorPage() {
         { href: "/guides/how-to-charge-late-fees", label: "How to charge late fees on invoices" },
       ]}
     >
+      <h2>Net 30, 45, 60, and 90 days from today</h2>
+      <DueDatesFromToday />
+      <p>
+        Net terms count calendar days, starting the day after the invoice date. For any other date, use the
+        calculator above.
+      </p>
+
       <h2>Common payment terms</h2>
       <RefTable
         head={["Term", "Payment is due", "Typical use"]}

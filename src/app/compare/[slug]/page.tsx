@@ -9,6 +9,7 @@ import CtaBand from "@/components/CtaBand";
 import { COMPETITORS, getCompetitor } from "@/lib/compare/content";
 import { SITE_URL } from "@/lib/site";
 import { graph, jsonLdScript, webPageLd, breadcrumbLd, faqLd, softwareApplicationLd } from "@/lib/jsonLd";
+import { getGuide } from "@/lib/guides/content";
 import { pageMetadata } from "@/lib/seo";
 
 export const dynamicParams = false;
@@ -36,6 +37,7 @@ export default async function ComparePage({ params }: { params: Promise<{ slug: 
 
   const url = `${SITE_URL}/compare/${c.slug}`;
   const others = COMPETITORS.filter((o) => o.slug !== c.slug);
+  const guides = (c.guides ?? []).map(getGuide).filter((g) => g !== undefined);
   const jsonLd = graph(
     webPageLd({ url, name: c.metaTitle, description: c.description, dateModified: c.checked }),
     breadcrumbLd([
@@ -134,6 +136,18 @@ export default async function ComparePage({ params }: { params: Promise<{ slug: 
       </section>
 
       <section className="mx-auto w-full max-w-3xl px-4 pb-20 sm:px-6">
+        {guides.length > 0 && (
+          <>
+            <h2 className="text-xl font-semibold text-ink">Related guides</h2>
+            <ul className="mb-10 mt-4 space-y-2">
+              {guides.map((g) => (
+                <li key={g.slug}>
+                  <Link href={`/guides/${g.slug}`} className="font-medium text-rust hover:underline">{g.title}</Link>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
         <h2 className="text-xl font-semibold text-ink">Other comparisons</h2>
         <ul className="mt-4 flex flex-wrap gap-2.5">
           {others.map((o) => (
