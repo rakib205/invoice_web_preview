@@ -71,6 +71,20 @@ export type Trade = {
    * when present. Rolled out one trade at a time; rate figures must be sourced.
    */
   templateDetail?: TemplateDetail;
+  /**
+   * Optional "which app should you choose?" section on /invoice-app/<slug>,
+   * shown with the shared price table (`APP_OPTIONS` in `@/lib/compare/content`).
+   * Say plainly when another app is the better pick.
+   */
+  appPicks?: AppPicks;
+};
+
+export type AppPicks = {
+  /** Section heading, phrased the way people search. */
+  title: string;
+  /** Answers the heading directly; written to be quoted. */
+  answer: string;
+  picks: Array<{ when: string; pick: string }>;
 };
 
 export type TemplateDetail = {
@@ -89,10 +103,10 @@ export const TRADES: Trade[] = [
     label: "Plumbers",
     group: "trades",
     invoiceName: "plumbing invoice",
-    metaTitle: "Invoice App for Plumbers: Plumbing Invoices & Quotes",
+    metaTitle: "Plumbing Invoice App: Quotes & Invoices by Phone",
     description:
       "Create plumbing invoices and estimates on your phone. Bill call-out fees, labor, and parts, send by text or WhatsApp, and see when customers open them.",
-    headline: "The invoice app for plumbers",
+    headline: "The plumbing invoice app for the van, not the office",
     intro:
       "Invoice the job before you leave the driveway. Invoiceflint lets plumbers write up a plumbing invoice or estimate on their phone — call-out fee, labor, parts, and tax — send it by text, WhatsApp, or email, and get notified when the customer opens it.",
     sample: {
@@ -179,7 +193,17 @@ export const TRADES: Trade[] = [
       },
     ],
     guides: ["how-to-invoice-labor-and-materials", "how-to-write-an-estimate", "how-to-send-an-invoice-on-whatsapp"],
-    dateModified: "2026-10-31",
+    appPicks: {
+      title: "Which plumbing invoice app should you choose?",
+      answer: "A plumber working alone or with a helper usually needs three things from an invoice app: quotes customers can approve, itemized labor and parts, and a way to see who hasn't paid. Invoiceflint, Invoice Simple, and Joist all do that. Move up to Jobber or Housecall Pro when you need to schedule and dispatch more than one plumber.",
+      picks: [
+        { when: "You write up call-outs in basements and crawl spaces", pick: "Invoiceflint: it works offline, and customers can accept the quote in their browser before you start." },
+        { when: "You want customers to pay by card on the spot", pick: "Joist, Invoice Simple, Jobber, or Housecall Pro. Invoiceflint records payments but doesn't process them." },
+        { when: "You sell repipes and water heaters on financing", pick: "Joist or Housecall Pro." },
+        { when: "You send only two or three invoices a month", pick: "Invoice Simple's lowest plan covers up to 3 invoices a month." },
+      ],
+    },
+    dateModified: "2026-12-22",
     templateDetail: {
       lineItems: [
         { item: "Service call / trip fee", note: "Covers travel and diagnosis. Say whether it is credited if the customer approves the repair." },
@@ -208,10 +232,10 @@ export const TRADES: Trade[] = [
     label: "Electricians",
     group: "trades",
     invoiceName: "electrical invoice",
-    metaTitle: "Invoice App for Electricians: Electrical Invoices",
+    metaTitle: "Electrician Invoice App: Electrical Invoices & Estimates",
     description:
       "Create electrical invoices and estimates on your phone. Itemize wire, breakers, and permits, win panel and EV charger jobs, and get paid faster.",
-    headline: "The invoice app for electricians",
+    headline: "The electrician invoice app for the job site",
     intro:
       "From a quick outlet repair to a panel upgrade, Invoiceflint lets electricians quote and invoice from the job site. Itemize labor, wire by the foot, breakers, and permit fees, send it in seconds, and know the moment the customer opens it.",
     sample: {
@@ -298,7 +322,17 @@ export const TRADES: Trade[] = [
       },
     ],
     guides: ["how-to-invoice-labor-and-materials", "how-to-ask-for-a-deposit", "how-to-write-an-estimate"],
-    dateModified: "2026-10-31",
+    appPicks: {
+      title: "Which electrician invoice app should you choose?",
+      answer: "For an independent electrician, a simple invoice app is usually enough: Invoiceflint, Invoice Simple, and Joist all create itemized electrical estimates and invoices on a phone. Contractors with a crew, a dispatcher, or change orders on larger jobs should look at Joist's higher plans, Jobber, or Housecall Pro.",
+      picks: [
+        { when: "You quote panel upgrades and EV chargers on site", pick: "Invoiceflint: the customer accepts the estimate online and it becomes the invoice in one tap, with wire, breakers, and permit fees carried over." },
+        { when: "You manage change orders on remodels", pick: "Joist Elite. Invoiceflint doesn't have change orders; you'd send a revised estimate." },
+        { when: "You schedule and dispatch several electricians", pick: "Jobber or Housecall Pro." },
+        { when: "You want card payment built into the invoice", pick: "Joist, Invoice Simple, Jobber, or Housecall Pro." },
+      ],
+    },
+    dateModified: "2026-12-22",
     templateDetail: {
       lineItems: [
         { item: "Service call / dispatch fee", note: "Covers travel, setup, and diagnosis. State whether the first hour is included." },
@@ -445,10 +479,10 @@ export const TRADES: Trade[] = [
     label: "Handymen",
     group: "trades",
     invoiceName: "handyman invoice",
-    metaTitle: "Invoice App for Handymen: Quick Handyman Invoices",
+    metaTitle: "Handyman Invoice App: Quotes & Invoices by Phone",
     description:
       "A handyman invoice app for your phone. Bill several small jobs on one invoice, add materials and trip charges, and get paid before you reach the next job.",
-    headline: "The invoice app for handymen",
+    headline: "The handyman invoice app for a day of small jobs",
     intro:
       "A handyman visit is rarely one job — it's a TV mount, a sticky door, and a new bathroom fan. Invoiceflint lets you list every task on one clear invoice from your phone, add materials and your trip charge, and send it before you've packed up your tools.",
     sample: {
@@ -534,7 +568,17 @@ export const TRADES: Trade[] = [
       },
     ],
     guides: ["how-to-invoice-labor-and-materials", "how-to-send-an-invoice-on-whatsapp", "invoice-vs-receipt"],
-    dateModified: "2026-11-12",
+    appPicks: {
+      title: "Which handyman invoice app should you choose?",
+      answer: "Most handymen work alone and send many small invoices, so the things that matter are speed, no low monthly invoice cap, and a price that makes sense for small jobs. Invoiceflint and Joist Pro include unlimited documents; Invoice Simple's cheaper plans cap invoices at 3 or 10 a month. Jobber and Housecall Pro add online booking and scheduling, but cost more.",
+      picks: [
+        { when: "You send several small invoices a week", pick: "Invoiceflint: unlimited sending on one Pro plan, with your common jobs saved as items." },
+        { when: "You want customers to book you online", pick: "Jobber or Housecall Pro. Invoiceflint doesn't do booking or scheduling." },
+        { when: "You want card payment built into the invoice", pick: "Joist, Invoice Simple, Jobber, or Housecall Pro." },
+        { when: "You invoice only now and then", pick: "A free template or our browser invoice generator may be all you need." },
+      ],
+    },
+    dateModified: "2026-12-22",
     templateDetail: {
       lineItems: [
         { item: "Each task as its own line", note: "TV mount, door adjustment, and fan swap are three lines, not one lump sum for the visit." },
@@ -679,10 +723,10 @@ export const TRADES: Trade[] = [
     label: "Landscapers",
     group: "services",
     invoiceName: "landscaping invoice",
-    metaTitle: "Invoice App for Landscapers & Lawn Care Businesses",
+    metaTitle: "Landscaping Invoice App for Lawn Care & Landscapers",
     description:
       "Invoice lawn care and landscaping jobs from your phone. Bill weekly mowing, cleanups, and mulch by the yard, and quote installs customers approve online.",
-    headline: "The invoice app for landscapers and lawn care",
+    headline: "The landscaping and lawn care invoice app",
     intro:
       "Lawn care runs on routes and repeat visits; landscaping runs on quotes and materials. Invoiceflint handles both from your phone — invoice a month of mowing in seconds, quote a planting project on site, and bill mulch and stone by the yard.",
     sample: {
@@ -767,7 +811,17 @@ export const TRADES: Trade[] = [
       },
     ],
     guides: ["how-to-write-an-estimate", "how-to-invoice-labor-and-materials", "invoice-payment-terms"],
-    dateModified: "2026-11-14",
+    appPicks: {
+      title: "Which landscaping or lawn care invoice app should you choose?",
+      answer: "If you mow a manageable route and quote the occasional install, a simple invoice app such as Invoiceflint, Invoice Simple, or Joist is enough. If you run crews with weekly recurring visits, field-service software such as Jobber or Housecall Pro is a better fit because it schedules the visits as well as billing them.",
+      picks: [
+        { when: "You bill each customer once a month for that month's visits", pick: "Invoiceflint: save your mow, cleanup, and mulch rates as items and duplicate last month's invoice." },
+        { when: "You want visits scheduled and billed automatically", pick: "Jobber or Housecall Pro. Invoiceflint has no scheduling or recurring invoices." },
+        { when: "You quote planting and hardscape projects", pick: "Invoiceflint or Joist: the customer approves the estimate and you convert it to an invoice." },
+        { when: "You want card payment built into the invoice", pick: "Joist, Invoice Simple, Jobber, or Housecall Pro." },
+      ],
+    },
+    dateModified: "2026-12-22",
     templateDetail: {
       lineItems: [
         { item: "Recurring mowing as a per-visit line", note: "Show the number of visits and the price per visit (for example, 4 visits at $45) so a monthly invoice matches your route." },
@@ -916,10 +970,10 @@ export const TRADES: Trade[] = [
     label: "HVAC",
     group: "trades",
     invoiceName: "HVAC invoice",
-    metaTitle: "Invoice App for HVAC Technicians & Contractors",
+    metaTitle: "HVAC Invoice App: Invoices & Estimates by Phone",
     description:
       "Create HVAC invoices and estimates on your phone. Bill diagnostics, parts, and refrigerant, record equipment details, and quote system replacements.",
-    headline: "The invoice app for HVAC technicians",
+    headline: "The HVAC invoice app for technicians and contractors",
     intro:
       "From a no-cool call in July to a full system replacement, Invoiceflint lets HVAC technicians invoice diagnostics, parts, and refrigerant on site, quote replacements customers can approve online, and track which invoices have been paid.",
     sample: {
@@ -1005,7 +1059,17 @@ export const TRADES: Trade[] = [
       },
     ],
     guides: ["how-to-write-an-estimate", "how-to-invoice-labor-and-materials", "how-to-ask-for-a-deposit"],
-    dateModified: "2026-11-16",
+    appPicks: {
+      title: "Which HVAC invoice app should you choose?",
+      answer: "If you're a one- or two-person HVAC shop, a simple invoice app such as Invoiceflint, Invoice Simple, or Joist covers estimates, invoices, and follow-up for much less than field-service software. If you dispatch several technicians, sell maintenance agreements, or offer financing on replacements, Housecall Pro, Jobber, or Joist will fit better.",
+      picks: [
+        { when: "You bill diagnostics, parts, and refrigerant yourself, on site", pick: "Invoiceflint: save each as an item, attach a photo of the data plate (Pro), and send before you leave. It works offline in basements and on rooftops." },
+        { when: "You quote full system replacements", pick: "Any of these can send the estimate. Choose Joist or Housecall Pro if homeowners need financing; Invoiceflint doesn't offer it." },
+        { when: "You sell maintenance agreements or dispatch a team", pick: "Housecall Pro or Jobber. Invoiceflint has no scheduling, dispatch, or recurring invoices." },
+        { when: "You want card payment built into the invoice", pick: "Joist, Invoice Simple, Jobber, or Housecall Pro." },
+      ],
+    },
+    dateModified: "2026-12-22",
     templateDetail: {
       lineItems: [
         { item: "Diagnostic or service-call fee", note: "Bill it as its own line. If your policy applies it to the repair, add a matching credit line so the customer sees it was applied." },
@@ -2001,10 +2065,10 @@ export const TRADES: Trade[] = [
     label: "Pest Control",
     group: "services",
     invoiceName: "pest control invoice",
-    metaTitle: "Invoice App for Pest Control: Service Invoices",
+    metaTitle: "Pest Control Invoice App for iPhone & Android",
     description:
       "Invoice pest control treatments from your phone. Bill inspections, treatments, and exclusion work, list products used, and keep quarterly plans on track.",
-    headline: "The invoice app for pest control",
+    headline: "The pest control invoice app for your truck",
     intro:
       "Pest control runs on routes and repeat visits. Invoiceflint lets technicians invoice each service from the truck — what was treated, which products were applied, when the next visit is — and keeps every customer's balance in one place, so quarterly plans don't slip.",
     sample: {
@@ -2112,7 +2176,17 @@ export const TRADES: Trade[] = [
         "Any re-treatment guarantee and how long it lasts.",
       ],
     },
-    dateModified: "2026-11-22",
+    appPicks: {
+      title: "Which pest control invoice app should you choose?",
+      answer: "For a solo operator or small crew that mainly needs to send professional invoices and estimates from a phone, a simple invoice app such as Invoiceflint, Invoice Simple, or Joist is enough. If you run several routes and need scheduling, dispatch, and card payments in one system, choose field-service software such as Jobber or Housecall Pro instead, and budget more for it.",
+      picks: [
+        { when: "You run your own route and want an invoice out before you leave the driveway", pick: "Invoiceflint: works offline, attaches photos of activity and entry points (Pro), and tells you when the customer opens the invoice." },
+        { when: "You need recurring visits booked and technicians dispatched", pick: "Jobber or Housecall Pro. Invoiceflint doesn't do scheduling, routes, or recurring invoices." },
+        { when: "You need pesticide application logs for your state", pick: "Dedicated pest control software. In a simple invoice app you can only write products and areas treated in the notes." },
+        { when: "Customers expect to pay by card from the invoice", pick: "Invoice Simple, Jobber, or Housecall Pro. With Invoiceflint you add your own payment details and mark the invoice paid." },
+      ],
+    },
+    dateModified: "2026-12-22",
   },
   {
     slug: "tutors",

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import SiteShell from "@/components/SiteShell";
 import StoreBadges from "@/components/StoreBadges";
+import InlineText from "@/components/InlineText";
 import { GUIDES, getGuide, type Block } from "@/lib/guides/content";
 import { TRADES, audienceOf, getTrade } from "@/lib/trades/content";
 import { SITE_URL } from "@/lib/site";
@@ -167,13 +168,13 @@ function BlockView({ block }: { block: Block }) {
     case "h3":
       return <h3 className="pt-2 text-lg font-semibold text-ink">{block.text}</h3>;
     case "p":
-      return <p className="text-[17px] leading-relaxed text-zinc-700">{block.text}</p>;
+      return <p className="text-[17px] leading-relaxed text-zinc-700"><InlineText text={block.text} /></p>;
     case "ul":
       return (
         <ul className="list-disc space-y-2 pl-6 text-[17px] text-zinc-700 marker:text-rust">
           {block.items.map((item, i) => (
             <li key={i} className="leading-relaxed">
-              {item}
+              <InlineText text={item} />
             </li>
           ))}
         </ul>
@@ -183,7 +184,7 @@ function BlockView({ block }: { block: Block }) {
         <ol className="list-decimal space-y-2 pl-6 text-[17px] text-zinc-700 marker:font-semibold marker:text-rust">
           {block.items.map((item, i) => (
             <li key={i} className="leading-relaxed">
-              {item}
+              <InlineText text={item} />
             </li>
           ))}
         </ol>
@@ -207,11 +208,11 @@ function BlockView({ block }: { block: Block }) {
                   {row.map((cell, j) =>
                     j === 0 ? (
                       <th key={j} scope="row" className="px-4 py-3 font-medium text-zinc-800">
-                        {cell}
+                        <InlineText text={cell} />
                       </th>
                     ) : (
                       <td key={j} className="px-4 py-3 text-zinc-600">
-                        {cell}
+                        <InlineText text={cell} />
                       </td>
                     ),
                   )}
@@ -236,7 +237,7 @@ function BlockView({ block }: { block: Block }) {
       return (
         <p className="rounded-2xl border-l-4 border-rust bg-white p-5 leading-relaxed text-zinc-700">
           <strong className="text-ink">Tip: </strong>
-          {block.text}
+          <InlineText text={block.text} />
         </p>
       );
   }
