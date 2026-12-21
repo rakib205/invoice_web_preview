@@ -36,13 +36,152 @@ export type Guide = {
 
 export const GUIDES: Guide[] = [
   {
+    slug: "how-to-make-an-invoice-in-excel",
+    title: "How to Make an Invoice in Excel (Formulas + Example)",
+    description:
+      "Make an invoice in Excel or Google Sheets in 10 minutes: the exact layout, the formulas for totals and tax, a worked example, and the limits to know.",
+    datePublished: "2026-12-21",
+    dateModified: "2026-12-21",
+    related: ["how-to-make-an-invoice-in-google-docs", "free-invoice-template-vs-app", "how-to-number-invoices"],
+    trades: ["freelancers", "contractors", "consultants"],
+    body: [
+      {
+        type: "p",
+        text: "To make an invoice in Excel, either start from one of Microsoft's free invoice templates or build your own: put your business details and the client's at the top, list each job as a row with quantity and rate, and use a formula to calculate each line, the subtotal, tax, and the total due. Then save the file as a PDF and send the PDF, not the spreadsheet.",
+      },
+      {
+        type: "p",
+        text: "The same layout and formulas work in Google Sheets, so everything below applies to both. If you'd rather start from a ready-made layout, Microsoft offers free Excel invoice templates (as of December 2026) that calculate totals automatically; building your own takes about ten minutes and gives you full control of the columns.",
+      },
+      { type: "h2", text: "How do you make an invoice in Excel step by step?" },
+      {
+        type: "ol",
+        items: [
+          "Open a blank workbook and rename the first sheet \"Invoice\". Turn off gridlines (View, then uncheck Gridlines) so it looks like a document.",
+          "In the top rows, type your business name, address, email, and phone. Add your logo if you have one.",
+          "Add \"INVOICE\", your invoice number (for example INV-0042), the invoice date, and a specific due date.",
+          "Add a \"Bill to\" block with the client's name, company, and address.",
+          "Create a table with four column headings: Description, Qty, Rate, Amount.",
+          "Fill in one row per job or item. In the Amount column, multiply quantity by rate (formulas below).",
+          "Below the table, add Subtotal, Tax, and Total due, each with its own formula.",
+          "Add payment instructions and your terms under the total, then save a copy as a PDF (File, then Save As, then choose PDF).",
+        ],
+      },
+      { type: "h2", text: "Which formulas does an Excel invoice need?" },
+      {
+        type: "p",
+        text: "You need only three. Assume your table headings are in row 12, your items start in row 13, and you leave room for ten items (rows 13 to 22). Amount is column D, Qty is column B, and Rate is column C.",
+      },
+      {
+        type: "table",
+        head: ["Cell", "What it shows", "Formula"],
+        rows: [
+          ["D13 (copy down to D22)", "Line amount", "=B13*C13"],
+          ["D24", "Subtotal", "=SUM(D13:D22)"],
+          ["D25", "Sales tax at 7%", "=ROUND(D24*0.07,2)"],
+          ["D26", "Total due", "=D24+D25"],
+        ],
+      },
+      {
+        type: "p",
+        text: "To avoid typing the tax rate into a formula, put it in its own cell (say C25, formatted as a percentage) and use =ROUND(D24*C25,2). Then changing the rate for a different client means changing one cell. Format the Rate, Amount, and Total cells as currency so cents always show.",
+      },
+      {
+        type: "tip",
+        text: "Leave blank rows inside the SUM range. A blank Qty gives an Amount of 0, so unused rows don't change the total, and you never have to rewrite the formula when you add an item.",
+      },
+      { type: "h2", text: "What does a finished Excel invoice look like?" },
+      {
+        type: "p",
+        text: "Here's a filled-in example for a freelance photographer, with the formula results as the client would see them. Sales tax is 7% and applies only to the printed album, because the shoot itself is a service in this example. Check your own state's rules on which items are taxable.",
+      },
+      {
+        type: "table",
+        head: ["Description", "Qty", "Rate", "Amount"],
+        rows: [
+          ["Family portrait session, 2 hours", "2", "$150.00", "$300.00"],
+          ["Edited digital photos", "25", "$8.00", "$200.00"],
+          ["Printed 10x10 album", "1", "$120.00", "$120.00"],
+          ["Subtotal", "", "", "$620.00"],
+          ["Sales tax (7% on album)", "", "", "$8.40"],
+          ["Total due by Jan 20, 2027", "", "", "$628.40"],
+        ],
+      },
+      {
+        type: "p",
+        text: "In this example the tax cell would be =ROUND(D15*0.07,2), pointing at just the taxable row rather than the whole subtotal. If most of your lines are taxable, it's simpler to add a \"Taxable?\" column and use =SUMIF to total only the rows marked Yes.",
+      },
+      { type: "h2", text: "What should an Excel invoice include?" },
+      {
+        type: "ul",
+        items: [
+          "Your business name and contact details, and a tax or license number if your trade or state requires one.",
+          "The client's name and billing address.",
+          "A unique invoice number and the invoice date.",
+          "A specific due date, such as \"Due January 20, 2027\", rather than just \"Net 30\".",
+          "Itemized lines with quantities and rates so the client can check the math.",
+          "Subtotal, any discount, tax, and the total due.",
+          "How to pay: bank transfer details, a payment app handle, or a payment link.",
+        ],
+      },
+      { type: "h2", text: "How do you number and organize Excel invoices?" },
+      {
+        type: "p",
+        text: "Number invoices in a simple sequence and never reuse a number. The most common mistake with spreadsheet invoices is opening last month's file, editing it, and saving over it, which destroys your record of what you billed.",
+      },
+      {
+        type: "ol",
+        items: [
+          "Keep one blank master file called \"Invoice template\" that you never edit directly.",
+          "For each job, use Save As and name the file with the number, client, and date, for example \"INV-0042 Rivera 2026-12-21\".",
+          "Export a PDF of every invoice you send and store both the PDF and the spreadsheet in a folder per year.",
+          "Keep a second sheet or a separate workbook listing each invoice number, client, amount, date sent, and date paid.",
+        ],
+      },
+      { type: "h2", text: "Should you send the Excel file or a PDF?" },
+      {
+        type: "p",
+        text: "Send a PDF. A spreadsheet can be changed by accident (or on purpose), can look different on a phone, and may show your formulas or hidden sheets. A PDF is a fixed record that looks the same on every device, and clients can forward it to their accounts payable team without opening Excel.",
+      },
+      {
+        type: "template",
+        label: "Email or text to send with the PDF",
+        text: "Hi [Name], thanks for working with us. Invoice [INV-0042] for [$628.40] is attached, due [January 20, 2027]. You can pay by [bank transfer / Zelle / check] using the details at the bottom of the invoice. Please put the invoice number in the payment note. Let me know if you have any questions!",
+      },
+      { type: "h2", text: "What are the downsides of invoicing in Excel?" },
+      {
+        type: "ul",
+        items: [
+          "No tracking. Excel can't tell you whether the client opened the invoice, so you can't tell \"not seen\" from \"seen but not paid\".",
+          "Manual status. You have to update paid and unpaid yourself, and overdue invoices don't flag themselves.",
+          "Formula errors. One overwritten formula or a missed row can change a total without any warning. Always check the total against a calculator before sending.",
+          "Awkward on a phone. Editing a spreadsheet on a small screen between jobs is slow, so invoices often wait until you're back at a computer.",
+          "No reminders. Following up on late payments is entirely on you.",
+        ],
+      },
+      {
+        type: "p",
+        text: "None of that matters much at five invoices a month. Spreadsheets start to hurt when you send more of them, invoice from the field, or spend time chasing payments.",
+      },
+      { type: "h2", text: "How does Invoiceflint compare with an Excel invoice?" },
+      {
+        type: "p",
+        text: "Invoiceflint does the same job from your phone: you add line items, quantities, rates, discounts, and tax, and it calculates the totals and invoice numbers for you. You can send the invoice as a link, by email, on WhatsApp, or as a PDF, and you get a push notification when the client opens it. Each invoice is marked Draft, Sent, Viewed, or Paid, overdue ones stand out, and you can record payments as they arrive. Invoiceflint is free to download, and you can create and preview unlimited invoices for free; sending beyond the free limit, extra templates, and automatic reminders come with Pro.",
+      },
+      {
+        type: "p",
+        text: "If you like the spreadsheet approach, our free invoice generator and invoice templates give you a ready-made layout without building formulas yourself.",
+      },
+    ],
+  },
+  {
     slug: "how-to-make-an-invoice-in-google-docs",
     title: "How to Make an Invoice in Google Docs (Free Template)",
     description:
       "To make an invoice in Google Docs, build a table of line items and totals. Get the steps, a copy-ready layout, and what Docs can't do for you.",
     datePublished: "2026-12-14",
     dateModified: "2026-12-14",
-    related: ["free-invoice-template-vs-app", "how-to-number-invoices", "how-to-invoice-a-client"],
+    related: ["free-invoice-template-vs-app", "how-to-number-invoices", "how-to-invoice-a-client", "how-to-make-an-invoice-in-excel"],
     trades: ["freelancers", "handymen", "graphic-designers"],
     body: [
       {
@@ -720,7 +859,7 @@ export const GUIDES: Guide[] = [
       "Free invoice template or invoice app? Compare cost, time per invoice, and payment tracking, plus a decision table and a checklist for using a template.",
     datePublished: "2026-06-01",
     dateModified: "2026-11-03",
-    related: ["how-to-invoice-a-client", "how-to-number-invoices", "how-to-send-an-invoice-on-whatsapp", "how-to-make-an-invoice-in-google-docs"],
+    related: ["how-to-invoice-a-client", "how-to-number-invoices", "how-to-make-an-invoice-in-excel", "how-to-make-an-invoice-in-google-docs"],
     trades: ["freelancers", "handymen", "cleaners"],
     body: [
       {
@@ -2122,7 +2261,7 @@ export const GUIDES: Guide[] = [
       "How to number invoices: use a unique, sequential format like INV-0001. See 4 numbering systems with examples and how to fix mistakes or skipped numbers.",
     datePublished: "2026-10-31",
     dateModified: "2026-12-09",
-    related: ["how-to-invoice-a-client", "invoice-vs-receipt", "invoice-payment-terms", "how-to-make-an-invoice-in-google-docs"],
+    related: ["how-to-invoice-a-client", "invoice-vs-receipt", "how-to-make-an-invoice-in-excel", "how-to-make-an-invoice-in-google-docs"],
     trades: ["freelancers", "consultants", "contractors", "pest-control"],
     body: [
       {
