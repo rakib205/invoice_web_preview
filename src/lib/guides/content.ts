@@ -36,13 +36,141 @@ export type Guide = {
 
 export const GUIDES: Guide[] = [
   {
+    slug: "how-to-make-an-invoice-in-word",
+    title: "How to Make an Invoice in Word (Free Template + Formulas)",
+    description:
+      "To make an invoice in Word, use a free template or build a table. Get the steps, formulas that add your totals, a worked example, and when to switch.",
+    datePublished: "2026-12-25",
+    dateModified: "2026-12-25",
+    related: ["how-to-make-an-invoice-in-google-docs", "how-to-make-an-invoice-in-excel", "free-invoice-template-vs-app"],
+    trades: ["handymen", "contractors", "freelancers"],
+    body: [
+      {
+        type: "p",
+        text: "To make an invoice in Word, open File > New, search for \"invoice,\" pick a free template, and replace the placeholder text with your business details, the client's details, and your line items. Or start from a blank page, add a four-column table for description, quantity, rate, and amount, and type your total and payment terms underneath.",
+      },
+      {
+        type: "p",
+        text: "Either way, save a master copy, make a fresh copy for each job, and send the finished invoice as a PDF. Word's gallery of free invoice templates is available as of December 2026, but a template only supplies the layout. The steps below also show a Word feature most guides skip: table formulas that add up your totals so you don't have to.",
+      },
+      { type: "h2", text: "How do you make an invoice in Word step by step?" },
+      {
+        type: "ol",
+        items: [
+          "Open Word and choose File > New. Type \"invoice\" in the search box and pick a layout you like, or choose Blank document if you'd rather build your own.",
+          "Replace the placeholder text with your business name, address, phone, and email. Add your logo if you have one.",
+          "Add the word INVOICE, a unique invoice number, the invoice date, and a specific due date, not just \"net 30.\"",
+          "Add a Bill To block with the client's name, company, and address or email.",
+          "In the line-item table, use one row per job or item, with columns for Description, Qty, Rate, and Amount.",
+          "Add Subtotal, Tax, and Total due lines under the table. The next section shows how to have Word calculate them.",
+          "Add payment instructions and terms: how to pay, the due date, and any late fee you agreed on in advance.",
+          "Save the file as your master copy (File > Save As). For each new job, open it, update the details, then save a copy under the invoice number.",
+          "Export the finished copy as a PDF (File > Export, or Save As and choose PDF) and send the PDF, not the Word file.",
+        ],
+      },
+      { type: "h2", text: "Can Word add up an invoice for you?" },
+      {
+        type: "p",
+        text: "Yes, but only if you set it up. Word tables can run simple formulas through the Table Layout tab, so you don't have to add by hand. Click inside the cell you want to fill, choose Layout > Formula, type the formula, and pick a number format such as $#,##0.00. Here are the formulas an invoice needs:",
+      },
+      {
+        type: "table",
+        head: ["Where", "Formula", "What it does"],
+        rows: [
+          ["Amount cell on each line", "=PRODUCT(LEFT)", "Multiplies the Qty and Rate cells to its left"],
+          ["Subtotal cell", "=SUM(ABOVE)", "Adds the Amount cells above it"],
+          ["Tax cell", "=0.06*[subtotal]", "Type your rate and the amount it applies to"],
+          ["Total due cell", "=SUM(ABOVE)", "Adds the subtotal and tax cells above it"],
+        ],
+      },
+      {
+        type: "p",
+        text: "Two quirks catch people out. First, Word doesn't recalculate on its own: after you change a quantity or rate, select the table and press F9 to refresh every formula. Second, SUM(ABOVE) stops at the first empty cell, so leave no blank rows inside the list of amounts. If a result looks wrong, check the cells by hand before you send.",
+      },
+      { type: "tip", text: "If the formulas feel fiddly, type the numbers yourself and double-check them with a calculator. A correct invoice with hand-typed totals beats a clever one with a stale formula." },
+      { type: "h2", text: "What should a Word invoice include?" },
+      {
+        type: "p",
+        text: "Copy this layout into a blank document, turn the line-item section into a table, and replace the brackets.",
+      },
+      {
+        type: "template",
+        label: "Invoice layout to paste into Word",
+        text: "[Your Business Name]\n[Street address, City, State ZIP]\n[Phone] | [Email]\n\nINVOICE #[0042]\nInvoice date: [December 25, 2026]\nDue date: [January 8, 2027]\n\nBill to:\n[Client name]\n[Client company or address]\n\nDescription | Qty | Rate | Amount\n[Service or item] | [1] | [$0.00] | [$0.00]\n\nSubtotal: [$0.00]\nTax ([6]%): [$0.00]\nTotal due: [$0.00]\n\nHow to pay: [bank transfer, Zelle, check payable to...]. Please include invoice #[0042].\nTerms: Payment due within [14] days. [Late fee, if agreed.]",
+      },
+      { type: "h2", text: "What does a finished Word invoice look like?" },
+      {
+        type: "p",
+        text: "Here's the table from a handyman's invoice for replacing a kitchen faucet. The numbers are an example, not a price guide. Labor and materials are on separate lines, and sales tax applies only to the materials, which is how some states handle repair work. Check your own state's rules or ask an accountant.",
+      },
+      {
+        type: "table",
+        head: ["Description", "Qty", "Rate", "Amount"],
+        rows: [
+          ["Labor: remove old faucet, install new (hours)", "4", "$75.00", "$300.00"],
+          ["Single-handle kitchen faucet", "1", "$89.00", "$89.00"],
+          ["Supply lines and plumber's putty", "1", "$23.50", "$23.50"],
+          ["Subtotal", "", "", "$412.50"],
+          ["Sales tax (6% on materials of $112.50)", "", "", "$6.75"],
+          ["Total due Jan 8, 2027", "", "", "$419.25"],
+        ],
+      },
+      { type: "h2", text: "Should you use a Word template or build your own?" },
+      {
+        type: "table",
+        head: ["", "Built-in template", "Your own table"],
+        rows: [
+          ["Time to first invoice", "Fastest, about 5 minutes", "About 15 minutes"],
+          ["Look", "Designed layout you can recolor", "Plain, fully under your control"],
+          ["Formulas", "Varies by template; check before trusting", "You set them up and know how they work"],
+          ["Best for", "A polished look with little effort", "Custom columns, such as hours or materials"],
+        ],
+      },
+      { type: "h2", text: "How do you keep Word invoices organized?" },
+      {
+        type: "p",
+        text: "Save every PDF with the invoice number, client, and date in the name, such as INV-0042 Smith 2026-12-25.pdf, and keep one folder per year. Then keep a simple list of invoice number, client, amount, date sent, due date, status, and date paid in a spreadsheet. Our guide to numbering invoices shows a format that keeps the sequence tidy.",
+      },
+      { type: "h2", text: "What are the downsides of invoicing in Word?" },
+      {
+        type: "ul",
+        items: [
+          "Numbering is manual, so a skipped or repeated number is easy to make.",
+          "Nothing tracks which invoices are paid, unpaid, or overdue.",
+          "You won't know if the client opened the PDF you emailed.",
+          "Reminders and follow-ups are entirely on you.",
+          "Reusing one master file can leave a previous client's name or amounts in a new invoice. Check the client name, invoice number, and total before every send.",
+        ],
+      },
+      { type: "h2", text: "How do you send a Word invoice?" },
+      {
+        type: "p",
+        text: "Export it as a PDF so the layout can't shift and the client can't edit it, then attach it to an email or share it by text. Here's a short message you can reuse:",
+      },
+      {
+        type: "template",
+        label: "Email or text to send with the PDF",
+        text: "Hi [Name], thanks for [the project / having us out]. Invoice #[0042] for [$419.25] is attached, due [January 8]. You can pay by [method]; details are at the bottom of the invoice. Please include the invoice number with your payment. Let me know if you have any questions!",
+      },
+      { type: "h2", text: "How does Invoiceflint compare with a Word invoice?" },
+      {
+        type: "p",
+        text: "If a Word template works for you, keep using it. If you're tired of retyping details and refreshing formulas, Invoiceflint is a free-to-download iPhone and Android app that handles those parts. You enter line items, quantities, rates, and tax, and it calculates the totals and invoice numbers. You can send the invoice as a link, by email, on WhatsApp, or as a PDF, and clients open it in any browser without installing anything. You get a push notification when they view it, and each invoice moves through Draft, Sent, Viewed, and Paid.",
+      },
+      {
+        type: "p",
+        text: "You can create and preview unlimited invoices for free. Pro adds unlimited sending, all 14 templates, automatic payment reminders, signatures, and attachments. To try the format first, the free invoice generator and trade templates on this site follow the same layout as the one above.",
+      },
+    ],
+  },
+  {
     slug: "how-to-make-an-invoice-in-excel",
     title: "How to Make an Invoice in Excel (Formulas + Example)",
     description:
       "Make an invoice in Excel or Google Sheets in 10 minutes: the exact layout, the formulas for totals and tax, a worked example, and the limits to know.",
     datePublished: "2026-12-21",
     dateModified: "2026-12-21",
-    related: ["how-to-make-an-invoice-in-google-docs", "free-invoice-template-vs-app", "how-to-number-invoices"],
+    related: ["how-to-make-an-invoice-in-google-docs", "free-invoice-template-vs-app", "how-to-number-invoices", "how-to-make-an-invoice-in-word"],
     trades: ["freelancers", "contractors", "consultants"],
     body: [
       {
@@ -181,7 +309,7 @@ export const GUIDES: Guide[] = [
       "To make an invoice in Google Docs, build a table of line items and totals. Get the steps, a copy-ready layout, and what Docs can't do for you.",
     datePublished: "2026-12-14",
     dateModified: "2026-12-14",
-    related: ["free-invoice-template-vs-app", "how-to-number-invoices", "how-to-invoice-a-client", "how-to-make-an-invoice-in-excel"],
+    related: ["free-invoice-template-vs-app", "how-to-number-invoices", "how-to-make-an-invoice-in-excel", "how-to-make-an-invoice-in-word"],
     trades: ["freelancers", "handymen", "graphic-designers"],
     body: [
       {
@@ -859,7 +987,7 @@ export const GUIDES: Guide[] = [
       "Free invoice template or invoice app? Compare cost, time per invoice, and payment tracking, plus a decision table and a checklist for using a template.",
     datePublished: "2026-06-01",
     dateModified: "2026-11-03",
-    related: ["how-to-invoice-a-client", "how-to-number-invoices", "how-to-make-an-invoice-in-excel", "how-to-make-an-invoice-in-google-docs"],
+    related: ["how-to-number-invoices", "how-to-make-an-invoice-in-excel", "how-to-make-an-invoice-in-google-docs", "how-to-make-an-invoice-in-word"],
     trades: ["freelancers", "handymen", "cleaners"],
     body: [
       {
@@ -2261,7 +2389,7 @@ export const GUIDES: Guide[] = [
       "How to number invoices: use a unique, sequential format like INV-0001. See 4 numbering systems with examples and how to fix mistakes or skipped numbers.",
     datePublished: "2026-10-31",
     dateModified: "2026-12-09",
-    related: ["how-to-invoice-a-client", "invoice-vs-receipt", "how-to-make-an-invoice-in-excel", "how-to-make-an-invoice-in-google-docs"],
+    related: ["how-to-invoice-a-client", "how-to-make-an-invoice-in-excel", "how-to-make-an-invoice-in-google-docs", "how-to-make-an-invoice-in-word"],
     trades: ["freelancers", "consultants", "contractors", "pest-control"],
     body: [
       {
