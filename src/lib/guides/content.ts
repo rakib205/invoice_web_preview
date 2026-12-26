@@ -5,6 +5,9 @@
  * `src/app/guides/[slug]/page.tsx` renders them and emits Article + Breadcrumb
  * JSON-LD; `sitemap.ts` maps over `GUIDES` so new entries index automatically.
  *
+ * Link to other pages inside p, ul, ol, table, and tip text with
+ * `[label](/path)` (internal paths only; see `InlineText`).
+ *
  * Dates are ISO (YYYY-MM-DD) so they can feed schema.org datePublished/Modified.
  */
 
@@ -35,6 +38,127 @@ export type Guide = {
 };
 
 export const GUIDES: Guide[] = [
+  {
+    slug: "joist-app-pricing",
+    title: "Joist App Pricing: What Each Plan Costs (2026)",
+    description:
+      "Joist costs $10, $17, $32, or $100 a month depending on the plan. See what each includes, the card and ACH fees, how financing works, and who needs which.",
+    datePublished: "2026-12-22",
+    dateModified: "2026-12-22",
+    related: ["joist-vs-invoice-simple", "how-to-write-an-estimate", "how-to-ask-for-a-deposit"],
+    trades: ["contractors", "roofers", "painters"],
+    body: [
+      { type: "p", text: "The Joist app costs $10 a month for Basics, $17 for Pro, $32 for Elite, and $100 for Run when billed monthly, before promotions, as of December 2026. Paying annually gives you two months free. There is no longer a free plan, only a 14-day free trial that doesn't ask for a credit card." },
+      { type: "p", text: "The plan price isn't the whole cost. If customers pay through Joist, you also pay 3.49% + $0.49 per card payment, or 1% (up to $15) for a bank transfer. Everything below comes from Joist's own pricing and payments pages, checked on December 22, 2026. We make Invoiceflint, a competing app, so check Joist's site before you decide." },
+      { type: "h2", text: "How much does each Joist plan cost?" },
+      { type: "table", head: ["Plan", "Monthly price", "Documents", "What it adds"], rows: [
+        ["Basics", "$10", "5 a month", "Estimates, invoices, online payments, homeowner financing"],
+        ["Pro", "$17", "Unlimited", "Your logo, document photos, client activity tracking, work orders"],
+        ["Elite", "$32", "Unlimited", "Change orders, license and insurance details, business and sales reports, review tools"],
+        ["Run", "$100", "Unlimited", "Jobs, scheduled visits, calendar sync, homeowner visit notifications"],
+      ] },
+      { type: "p", text: "When we checked, Joist was running a holiday sale: 25% off Basics, Pro, and Elite, and an introductory 50% off Run. Budget on the regular price, because that is what you should expect to pay once a promotion ends. An AI receptionist that answers missed calls is a separate add-on from $49 a month." },
+      { type: "h2", text: "Is there a free version of Joist?" },
+      { type: "p", text: "No. Joist's own FAQ says its free plan is no longer available. New users get a 14-day trial with access to all Run features, then have to pick a paid plan. Older articles that describe Joist as free are out of date." },
+      { type: "h2", text: "What are Joist's payment processing fees?" },
+      { type: "table", head: ["How the customer pays", "Fee", "On a $1,000 invoice", "On a $5,000 invoice"], rows: [
+        ["Credit or debit card, online", "3.49% + $0.49", "$35.39", "$174.99"],
+        ["Tap to Pay, in person", "2.79% + $0.49", "$28.39", "$139.99"],
+        ["ACH bank transfer (US)", "1%, up to $15", "$10.00", "$15.00"],
+        ["Buy now, pay later", "4.99% + $0.49", "$50.39", "$249.99"],
+        ["Check or cash you collect yourself", "None", "$0", "$0"],
+      ] },
+      { type: "p", text: "Fees matter more than the subscription once jobs get bigger. One $5,000 invoice paid by card costs $174.99 in fees, more than ten months of Joist Pro. Joist lets you add online fees to the client's invoice, but surcharge rules vary by state and card network, so check them first." },
+      { type: "tip", text: "For large invoices, ask for a bank transfer or check. The ACH cap means a $5,000 payment costs $15 instead of $174.99." },
+      { type: "h2", text: "How does Joist financing work, and what does it cost?" },
+      { type: "p", text: "Joist offers homeowners third-party financing of up to $100,000, and says funds can arrive in as little as one day. It is listed on every plan, including Basics. The homeowner applies with the lender rather than with you. Joist's pricing page doesn't list a contractor fee for financing, so ask Joist about any cost to you before you offer it on a quote." },
+      { type: "p", text: "Financing is most useful on jobs a homeowner can't easily pay for at once: roofs, HVAC replacements, kitchens, and repipes. For smaller jobs, [a deposit](/guides/how-to-ask-for-a-deposit) and a clear due date usually do the job." },
+      { type: "h2", text: "Which Joist plan do you need?" },
+      { type: "ul", items: [
+        "Basics, if you send five or fewer documents a month. Estimates and invoices are both documents, so an estimate plus its invoice may use two.",
+        "Pro, if you quote every week. It is the first plan with unlimited documents and your own logo, so it's the realistic starting point for a full-time contractor.",
+        "Elite, if you do remodels where the scope changes and need formal change orders, or you have to show license and insurance details.",
+        "Run, if you need jobs and visits scheduled in the same app.",
+      ] },
+      { type: "h2", text: "What does Joist cost over a year?" },
+      { type: "p", text: "Here is a worked example for a contractor on Pro who bills $60,000 a year, with half of it paid by card across 20 card payments:" },
+      { type: "table", head: ["Cost", "Calculation", "Per year"], rows: [
+        ["Joist Pro, billed monthly", "$17 × 12", "$204.00"],
+        ["Card fees", "3.49% of $30,000, plus 20 × $0.49", "$1,056.80"],
+        ["Total", "", "$1,260.80"],
+      ] },
+      { type: "p", text: "Moving those card payments to ACH would cut the fees to $300 or less, because each transfer costs 1% and never more than $15." },
+      { type: "h2", text: "What are the alternatives to Joist?" },
+      { type: "ul", items: [
+        "Invoice Simple: $6.99, $14.99, or $21.99 a month, tiered by how many invoices you send. See [Joist vs. Invoice Simple](/guides/joist-vs-invoice-simple).",
+        "Jobber: $49 a month for one user on Core, or $29 a month billed annually, with online booking and scheduling included.",
+        "Housecall Pro: $79 a month for one user on Basic, or $59 a month billed annually, with scheduling and dispatch.",
+        "Invoiceflint: our app, for contractors who only need estimates and invoices.",
+      ] },
+      { type: "h2", text: "When is Invoiceflint a better fit than Joist?" },
+      { type: "p", text: "Invoiceflint suits you if you mainly send estimates and invoices, work where there's no signal, and collect payment by bank transfer, check, or cash. Clients accept estimates online, you convert them to invoices with one tap, and you're notified when an invoice is opened. It has one Pro plan with unlimited sending, and you can create and preview unlimited documents for free. It does not process card payments, offer financing, or handle change orders or scheduling. If you need those, choose Joist. The full side-by-side is on our [Joist comparison page](/compare/joist)." },
+    ],
+  },
+  {
+    slug: "joist-vs-invoice-simple",
+    title: "Joist vs. Invoice Simple: Which Is Better for Trades?",
+    description:
+      "Joist or Invoice Simple? Compare plans, monthly limits, estimates, and financing, with picks for plumbers, drywall, flooring, and painting contractors.",
+    datePublished: "2026-12-22",
+    dateModified: "2026-12-22",
+    related: ["joist-app-pricing", "how-to-write-an-estimate", "free-invoice-template-vs-app"],
+    trades: ["plumbers", "painters", "contractors"],
+    body: [
+      { type: "p", text: "Choose Joist if you quote home-improvement jobs and want homeowner financing, change orders, or unlimited documents for $17 a month. Choose Invoice Simple if you send only a few straightforward invoices a month and want the lowest starting price, $6.99. Both run on iPhone, Android, and the web, and both create estimates and take card payments." },
+      { type: "p", text: "The main difference is what the price buys. Joist adds contractor tools as you move up. Invoice Simple mostly raises how many invoices you can send. Plan details below come from Joist's pricing page and Invoice Simple's US App Store listing, checked on December 22, 2026. We make Invoiceflint, which competes with both." },
+      { type: "h2", text: "How do Joist and Invoice Simple compare?" },
+      { type: "table", head: ["", "Joist", "Invoice Simple"], rows: [
+        ["Lowest plan", "$10 a month: 5 documents", "$6.99 a month: 3 invoices"],
+        ["Middle plan", "$17 a month: unlimited documents", "$14.99 a month: 10 invoices"],
+        ["Unlimited invoices from", "$17 a month (Pro)", "$21.99 a month (Premium)"],
+        ["Free plan", "No; 14-day trial", "No; free trial"],
+        ["Estimates", "Yes, convert to invoices", "Yes"],
+        ["Card payments", "Yes, all plans", "Yes, all plans"],
+        ["Homeowner financing", "Yes, up to $100,000 through third parties", "Not listed"],
+        ["Change orders", "Elite, $32 a month", "Not listed"],
+        ["Photos on documents", "Pro and up", "Plus and up"],
+        ["Scheduling", "Run, $100 a month", "Not listed"],
+        ["Read receipts", "Client activity tracking from Pro", "Yes, all plans"],
+      ] },
+      { type: "p", text: "Prices are monthly billing before promotions. \"Not listed\" means the vendor's plan description doesn't mention it." },
+      { type: "h2", text: "Which one is cheaper?" },
+      { type: "p", text: "It depends on volume. Invoice Simple is cheaper at three invoices a month or fewer. Joist is cheaper once you need unlimited sending: $17 against $21.99, a difference of about $60 a year. Count your estimates too, because Joist's 5-document limit on Basics isn't limited to invoices." },
+      { type: "table", head: ["What you send in a month", "Joist", "Invoice Simple"], rows: [
+        ["3 invoices, no estimates", "Basics, $10", "Essentials, $6.99"],
+        ["4 estimates and 4 invoices", "Pro, $17", "Plus, $14.99"],
+        ["15 estimates and 12 invoices", "Pro, $17", "Premium, $21.99"],
+      ] },
+      { type: "h2", text: "How does Joist compare with Invoice Simple for a plumber?" },
+      { type: "p", text: "For a plumber who sends estimates and invoices from a phone, Joist Pro is usually the better value. A normal week of call-outs goes past Invoice Simple's 10-invoice Plus limit, and financing helps when a repair turns into a water heater or a repipe. Invoice Simple makes sense for a plumber doing occasional side jobs. If you mostly need [plumbing invoices](/invoice-app/plumbers) written where there's no signal, look for an app that works offline." },
+      { type: "h2", text: "Is Joist suitable for a drywall contractor?" },
+      { type: "p", text: "Yes. Drywall is quoted by the sheet or by the square foot, often with the price changing once walls are opened, and Joist handles itemized estimates that turn into invoices. Pro covers a contractor who quotes often. Move to Elite only if general contractors expect formal change orders from you. A drywall repair business with a few small patches a month could start on Basics or on Invoice Simple Essentials." },
+      { type: "h2", text: "Should a small flooring installer choose Joist or Invoice Simple?" },
+      { type: "p", text: "Most flooring installers will get more from Joist. Whole-house flooring runs into thousands of dollars, so deposits and financing matter, and the estimate decides whether you win the job. Watch the card fees: at Joist's 3.49% + $0.49, a $6,000 floor paid by card costs $209.89, while a bank transfer costs at most $15." },
+      { type: "h2", text: "Which is better for painters?" },
+      { type: "p", text: "Painters who quote interiors and exteriors every week usually need unlimited documents and photos on the estimate, which means Joist Pro at $17 or Invoice Simple Premium at $21.99. If you finance large exteriors or want change orders, Joist is the clear choice. If you prefer something simpler, see our [invoice app for painters](/invoice-app/painters)." },
+      { type: "h2", text: "What do both apps leave out?" },
+      { type: "ul", items: [
+        "Neither has a free plan for ongoing use, only trials.",
+        "Scheduling isn't included unless you pay for Joist Run. For booking and dispatch, compare Jobber and Housecall Pro.",
+        "Card fees come on top of the subscription, so your real cost depends on how customers pay. See [what Joist really costs](/guides/joist-app-pricing) for worked examples.",
+      ] },
+      { type: "h2", text: "How do you choose in five minutes?" },
+      { type: "ol", items: [
+        "Count the estimates and invoices you sent last month.",
+        "Decide whether you need financing or change orders. If yes, choose Joist.",
+        "If you send three invoices or fewer, start with Invoice Simple Essentials.",
+        "If you send more than ten invoices, compare the unlimited plans: Joist Pro at $17 and Invoice Simple Premium at $21.99.",
+        "Use the free trial to send one real estimate, open it on a customer's phone, and see which one you'd be happy to send again.",
+      ] },
+      { type: "h2", text: "Where does Invoiceflint fit?" },
+      { type: "p", text: "Invoiceflint is a third option if you want estimates and invoices without tiers. There's one Pro plan with unlimited sending, it works offline, clients accept estimates in their browser, and you're notified when they open an invoice. You can create and preview unlimited documents for free first. It doesn't take card payments, offer financing, or have a web version, so choose Joist or Invoice Simple if you need those. Compare directly: [Invoiceflint vs. Joist](/compare/joist) and [Invoiceflint vs. Invoice Simple](/compare/invoice-simple)." },
+    ],
+  },
   {
     slug: "how-to-make-an-invoice-in-excel",
     title: "How to Make an Invoice in Excel (Formulas + Example)",
@@ -170,7 +294,7 @@ export const GUIDES: Guide[] = [
       },
       {
         type: "p",
-        text: "If you like the spreadsheet approach, our free invoice generator and invoice templates give you a ready-made layout without building formulas yourself.",
+        text: "If you like the spreadsheet approach, our [free invoice generator](/invoice-generator) and [invoice templates](/invoice-templates) give you a ready-made layout without building formulas yourself.",
       },
     ],
   },
@@ -317,7 +441,7 @@ export const GUIDES: Guide[] = [
       },
       {
         type: "p",
-        text: "You can create and preview unlimited invoices for free. Pro adds unlimited sending, all 14 templates, automatic payment reminders, signatures, and attachments. If you want to try the format first, the free invoice generator and trade-specific templates on this site follow the same layout as the one above.",
+        text: "You can create and preview unlimited invoices for free. Pro adds unlimited sending, all 14 templates, automatic payment reminders, signatures, and attachments. If you want to try the format first, the [free invoice generator](/invoice-generator) and [trade-specific invoice templates](/invoice-templates) on this site follow the same layout as the one above.",
       },
     ],
   },
@@ -459,7 +583,7 @@ export const GUIDES: Guide[] = [
       { type: "h2", text: "How Invoiceflint helps with handyman invoices" },
       {
         type: "p",
-        text: "In Invoiceflint, you can save your common jobs, such as TV mounting, faucet swaps, and your minimum call-out, as items with your own rates. Then build a quote or invoice from your phone in a few taps. Send it as a link, by email, or on WhatsApp; the customer can view or accept it in a web browser without installing an app, and an accepted estimate converts to an invoice with one tap. You get a notification when it is opened, and Invoiceflint Pro can send automatic email reminders when payment runs late.",
+        text: "In Invoiceflint, a [handyman invoice app](/invoice-app/handymen), you can save your common jobs, such as TV mounting, faucet swaps, and your minimum call-out, as items with your own rates. Then build a quote or invoice from your phone in a few taps. Send it as a link, by email, or on WhatsApp; the customer can view or accept it in a web browser without installing an app, and an accepted estimate converts to an invoice with one tap. You get a notification when it is opened, and Invoiceflint Pro can send automatic email reminders when payment runs late.",
       },
     ],
   },
@@ -479,7 +603,7 @@ export const GUIDES: Guide[] = [
       },
       {
         type: "p",
-        text: "This guide walks through what to put on an invoice, a worked example with real line items, how to send it, and how to follow up if the due date passes. It works whether you use a template or an app like Invoiceflint.",
+        text: "This guide walks through what to put on an invoice, a worked example with real line items, how to send it, and how to follow up if the due date passes. It works whether you use a [free invoice template](/invoice-templates) or an app like Invoiceflint.",
       },
       { type: "h2", text: "What should an invoice include?" },
       {
@@ -551,7 +675,7 @@ export const GUIDES: Guide[] = [
       },
       {
         type: "p",
-        text: "Whatever you choose, write the actual due date on the invoice. For more detail, see the guide on invoice payment terms.",
+        text: "Whatever you choose, write the actual due date on the invoice. For more detail, see the guide on [invoice payment terms](/guides/invoice-payment-terms).",
       },
       { type: "h2", text: "How do you send an invoice?" },
       {
@@ -566,7 +690,7 @@ export const GUIDES: Guide[] = [
       { type: "h2", text: "What if the client doesn't pay on time?" },
       {
         type: "p",
-        text: "Start with a short, friendly reminder that references the invoice number and the amount. Most late payments are simple oversights, not refusals. If there's still no response, follow up again with a firmer tone and offer an easy way to pay. Our guide on following up on unpaid invoices has ready-to-send messages for each stage.",
+        text: "Start with a short, friendly reminder that references the invoice number and the amount. Most late payments are simple oversights, not refusals. If there's still no response, follow up again with a firmer tone and offer an easy way to pay. Our guide on [following up on unpaid invoices](/guides/how-to-follow-up-on-unpaid-invoice) has ready-to-send messages for each stage.",
       },
       { type: "h2", text: "Common mistakes when invoicing a client" },
       {
@@ -612,7 +736,7 @@ export const GUIDES: Guide[] = [
       { type: "h2", text: "What is an estimate?" },
       {
         type: "p",
-        text: "An estimate (often called a quote) tells the client what you expect a job to cost so they can decide whether to hire you. It usually includes the scope of work, itemized costs, assumptions, and an expiry date. No payment is due from an estimate, and it doesn't count as income in your books until the work is done and billed.",
+        text: "[An estimate](/guides/how-to-write-an-estimate) (often called a quote) tells the client what you expect a job to cost so they can decide whether to hire you. It usually includes the scope of work, itemized costs, assumptions, and an expiry date. No payment is due from an estimate, and it doesn't count as income in your books until the work is done and billed.",
       },
       { type: "h2", text: "What is an invoice?" },
       {
@@ -745,7 +869,7 @@ export const GUIDES: Guide[] = [
       { type: "h3", text: "2. Ask for a deposit on larger projects" },
       {
         type: "p",
-        text: "A deposit filters out clients who are not serious and covers your costs while you work. A common structure is 50% to start and 50% on delivery, or thirds on milestones for longer projects. Our guide on how to ask for a deposit has wording you can reuse.",
+        text: "A deposit filters out clients who are not serious and covers your costs while you work. A common structure is 50% to start and 50% on delivery, or thirds on milestones for longer projects. Our guide on [how to ask for a deposit](/guides/how-to-ask-for-a-deposit) has wording you can reuse.",
       },
       { type: "h3", text: "3. Invoice the day you deliver" },
       {
@@ -755,7 +879,7 @@ export const GUIDES: Guide[] = [
       { type: "h3", text: "4. Use a specific due date, not 'due on receipt'" },
       {
         type: "p",
-        text: "'Due on receipt' has no date, so it never feels overdue. Write the actual date, such as 'Due December 22', or a clear rule like 'Net 7'. A specific date gives the client a deadline and gives you an unambiguous moment to follow up. Our payment terms guide compares Net 7, Net 15, Net 30, and due on receipt.",
+        text: "'Due on receipt' has no date, so it never feels overdue. Write the actual date, such as 'Due December 22', or a clear rule like 'Net 7'. A specific date gives the client a deadline and gives you an unambiguous moment to follow up. Our [payment terms guide](/guides/invoice-payment-terms) compares Net 7, Net 15, Net 30, and due on receipt.",
       },
       { type: "h3", text: "5. Make it obvious how to pay" },
       {
@@ -859,7 +983,7 @@ export const GUIDES: Guide[] = [
       "Free invoice template or invoice app? Compare cost, time per invoice, and payment tracking, plus a decision table and a checklist for using a template.",
     datePublished: "2026-06-01",
     dateModified: "2026-11-03",
-    related: ["how-to-invoice-a-client", "how-to-number-invoices", "how-to-make-an-invoice-in-excel", "how-to-make-an-invoice-in-google-docs"],
+    related: ["joist-vs-invoice-simple", "how-to-invoice-a-client", "how-to-number-invoices", "how-to-make-an-invoice-in-excel"],
     trades: ["freelancers", "handymen", "cleaners"],
     body: [
       {
@@ -989,7 +1113,7 @@ export const GUIDES: Guide[] = [
       { type: "h2", text: "Is there a middle ground?" },
       {
         type: "p",
-        text: "Yes: an online invoice generator. You fill in a form in your browser and download a finished PDF, so the layout and math are done for you, but you still number, send, and track invoices yourself. It's a good step up from a word processor if you invoice occasionally. Invoiceflint has a free invoice generator on its website (no sign-up, and drafts stay in your browser) plus free editable invoice templates for more than 20 trades, from plumbers to photographers.",
+        text: "Yes: an [online invoice generator](/invoice-generator). You fill in a form in your browser and download a finished PDF, so the layout and math are done for you, but you still number, send, and track invoices yourself. It's a good step up from a word processor if you invoice occasionally. Invoiceflint has a free invoice generator on its website (no sign-up, and drafts stay in your browser) plus free editable invoice templates for more than 20 trades, from plumbers to photographers.",
       },
       { type: "h2", text: "How Invoiceflint fits in" },
       {
@@ -1038,7 +1162,7 @@ export const GUIDES: Guide[] = [
       { type: "h2", text: "What does \"Net 30\" actually mean?" },
       {
         type: "p",
-        text: "\"Net\" refers to the net amount, the full invoice total with no discount. \"Net 30\" counts 30 calendar days from the invoice date, not from the day the work finished and not from the day the client opened the email. That is why sending the invoice promptly matters: every day you wait is a day added to the deadline.",
+        text: "\"Net\" refers to the net amount, the full invoice total with no discount. \"Net 30\" counts 30 calendar days from the invoice date (our [due date calculator](/tools/invoice-due-date-calculator) does the counting), not from the day the work finished and not from the day the client opened the email. That is why sending the invoice promptly matters: every day you wait is a day added to the deadline.",
       },
       {
         type: "p",
@@ -1314,7 +1438,7 @@ export const GUIDES: Guide[] = [
       "What to include in a job estimate, how to price the work, and how to send it so clients say yes. Includes a worked example estimate you can copy.",
     datePublished: "2026-10-31",
     dateModified: "2026-12-17",
-    related: ["estimate-vs-invoice", "how-to-ask-for-a-deposit", "how-much-to-charge-for-house-cleaning", "how-much-to-charge-for-handyman-work"],
+    related: ["joist-vs-invoice-simple", "estimate-vs-invoice", "how-to-ask-for-a-deposit", "how-much-to-charge-for-house-cleaning"],
     trades: ["painters", "contractors", "roofers", "movers"],
     body: [
       {
@@ -1707,7 +1831,7 @@ export const GUIDES: Guide[] = [
     body: [
       {
         type: "p",
-        text: "You can charge a late fee on an invoice if the client agreed to it in writing before the work started, and if the amount stays within what your state or country allows. The most common setup for US small businesses is a flat fee or a monthly percentage such as 1.5% (about 18% a year), stated on your estimate and repeated on every invoice.",
+        text: "You can charge a late fee on an invoice if the client agreed to it in writing before the work started, and if the amount stays within what your state or country allows. Use the [late fee calculator](/tools/late-fee-calculator) to work out the amount. The most common setup for US small businesses is a flat fee or a monthly percentage such as 1.5% (about 18% a year), stated on your estimate and repeated on every invoice.",
       },
       {
         type: "p",
@@ -2116,7 +2240,7 @@ export const GUIDES: Guide[] = [
       },
       {
         type: "p",
-        text: "Plumbers, electricians, contractors, and handymen almost always bill both: your time and the things you installed. Showing them clearly makes invoices easier for customers to approve and protects your margin. Below are the three ways to bill labor, how to calculate markup, how to handle customer-supplied parts, a worked invoice with tax, and wording you can copy.",
+        text: "[Plumbers](/invoice-app/plumbers), [electricians](/invoice-app/electricians), [contractors](/invoice-app/contractors), and [handymen](/invoice-app/handymen) almost always bill both: your time and the things you installed. Showing them clearly makes invoices easier for customers to approve and protects your margin. Below are the three ways to bill labor, how to calculate markup, how to handle customer-supplied parts, a worked invoice with tax, and wording you can copy.",
       },
       { type: "h2", text: "Separate labor from materials" },
       {
@@ -2155,7 +2279,7 @@ export const GUIDES: Guide[] = [
       { type: "h2", text: "How much should you mark up materials?" },
       {
         type: "p",
-        text: "A markup covers the time you spend sourcing, collecting, and storing materials, plus the risk of warrantying them. The price to the customer is your cost × (1 + markup). Markup is not the same as margin: a 25% markup gives a 20% margin.",
+        text: "A markup covers the time you spend sourcing, collecting, and storing materials, plus the risk of warrantying them. The price to the customer is your cost × (1 + markup). Markup is not the same as margin: a 25% markup gives a 20% margin. The [markup calculator](/tools/markup-calculator) converts between the two.",
       },
       {
         type: "table",
@@ -2405,7 +2529,7 @@ export const GUIDES: Guide[] = [
     body: [
       {
         type: "p",
-        text: "Mostly no: as of November 2026, Zelle, Cash App, and Chime have no invoicing feature, and Venmo only lets you send invoices from a Venmo business profile. The reliable way to bill clients who pay with these apps is to send your own invoice — with the amount, the due date, and exact payment instructions for each app — and let the client pay through the app they already use.",
+        text: "Mostly no: as of November 2026, Zelle, Cash App, and Chime have no invoicing feature, and Venmo only lets you send invoices from a Venmo business profile. The reliable way to bill clients who pay with these apps is to send your own invoice (you can [make one free here](/invoice-generator)) — with the amount, the due date, and exact payment instructions for each app — and let the client pay through the app they already use.",
       },
       {
         type: "p",
@@ -2671,7 +2795,7 @@ export const GUIDES: Guide[] = [
       { type: "h2", text: "How do I send a quote to a new cleaning client?" },
       {
         type: "p",
-        text: "Send the price in writing before the first visit, with what's included and what costs extra. A short message plus an estimate works well:",
+        text: "Send the price in writing before the first visit, with what's included and what costs extra. A short message plus [an estimate](/guides/how-to-write-an-estimate) works well:",
       },
       {
         type: "template",
@@ -2694,7 +2818,7 @@ export const GUIDES: Guide[] = [
       { type: "h2", text: "How Invoiceflint helps you price and invoice cleaning jobs" },
       {
         type: "p",
-        text: "In Invoiceflint, you save your standard clean, deep clean, and add-ons as items with your rates, so a quote or invoice takes a few taps on your phone. Send the estimate as a link; the client can accept it in any browser without installing an app, and you convert the accepted estimate into an invoice with one tap. You'll get a notification when the client opens it, and Invoiceflint Pro can send automatic email reminders if a payment runs late.",
+        text: "In Invoiceflint, a [cleaning business invoice app](/invoice-app/cleaners), you save your standard clean, deep clean, and add-ons as items with your rates, so a quote or invoice takes a few taps on your phone. Send the estimate as a link; the client can accept it in any browser without installing an app, and you convert the accepted estimate into an invoice with one tap. You'll get a notification when the client opens it, and Invoiceflint Pro can send automatic email reminders if a payment runs late.",
       },
     ],
   },
@@ -2835,7 +2959,7 @@ export const GUIDES: Guide[] = [
       { type: "h2", text: "How Invoiceflint helps you quote and invoice pressure washing jobs" },
       {
         type: "p",
-        text: "In Invoiceflint, you can save your house wash, driveway wash, and extras as items with your own rates, so a quote or invoice takes a few taps on your phone. Send the estimate as a link; the client can accept it in a web browser without installing an app, and you can convert an accepted estimate into an invoice with one tap. You get a notification when the client opens it, and Invoiceflint Pro can send automatic email reminders if a payment runs late.",
+        text: "In Invoiceflint, you can save your house wash, driveway wash, and extras as items with your own rates, so a quote or invoice (see [how to write an estimate](/guides/how-to-write-an-estimate)) takes a few taps on your phone. Send the estimate as a link; the client can accept it in a web browser without installing an app, and you can convert an accepted estimate into an invoice with one tap. You get a notification when the client opens it, and Invoiceflint Pro can send automatic email reminders if a payment runs late.",
       },
     ],
   },
@@ -2919,7 +3043,7 @@ export const GUIDES: Guide[] = [
       },
       {
         type: "p",
-        text: "For more on the first and last steps, see our guides on estimates versus invoices and invoices versus receipts.",
+        text: "For more on the first and last steps, see our guides on [estimates versus invoices](/guides/estimate-vs-invoice) and [invoices versus receipts](/guides/invoice-vs-receipt).",
       },
       { type: "h2", text: "What does a proper invoice include?" },
       {
@@ -3129,7 +3253,7 @@ export const GUIDES: Guide[] = [
       { type: "h2", text: "How Invoiceflint helps with lawn mowing invoices" },
       {
         type: "p",
-        text: "In Invoiceflint, you can save your weekly mow, first cut, and leaf cleanup as items with your own rates, then build a quote or invoice from your phone in a few taps. Send it as a link, by email, or on WhatsApp; the customer can view or accept it in a web browser without installing an app, and you can convert an accepted estimate into an invoice with one tap. You get a notification when it is opened, and Invoiceflint Pro can send automatic email reminders when a payment runs late.",
+        text: "In Invoiceflint, a [lawn care and landscaping invoice app](/invoice-app/landscapers), you can save your weekly mow, first cut, and leaf cleanup as items with your own rates, then build a quote or invoice from your phone in a few taps. Send it as a link, by email, or on WhatsApp; the customer can view or accept it in a web browser without installing an app, and you can convert an accepted estimate into an invoice with one tap. You get a notification when it is opened, and Invoiceflint Pro can send automatic email reminders when a payment runs late.",
       },
     ],
   },
@@ -3382,7 +3506,7 @@ export const GUIDES: Guide[] = [
       { type: "h2", text: "Is a purchase order the same as an estimate?" },
       {
         type: "p",
-        text: "No, and mixing them up causes confusion. An estimate or quote comes from you and says what you propose to charge. A purchase order comes from the client and says what they have agreed to buy. If the PO total is lower than your estimate, the two sides have not actually agreed yet. Sort out the difference in writing before you start work, not after you send the invoice.",
+        text: "No, and mixing them up causes confusion. An [estimate or quote](/guides/estimate-vs-invoice) comes from you and says what you propose to charge. A purchase order comes from the client and says what they have agreed to buy. If the PO total is lower than your estimate, the two sides have not actually agreed yet. Sort out the difference in writing before you start work, not after you send the invoice.",
       },
       { type: "h2", text: "Common mistakes when invoicing against a PO" },
       {

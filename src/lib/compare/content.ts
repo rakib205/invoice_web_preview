@@ -24,6 +24,8 @@ export type Competitor = {
   differences: Array<{ title: string; body: string }>;
   faqs: FaqItem[];
   source: { label: string; url: string };
+  /** Slugs of guides about this competitor. */
+  guides?: string[];
   /** yyyy-mm-dd the competitor facts were last verified. */
   checked: string;
 };
@@ -34,6 +36,51 @@ const US = {
   payments: "Record payments as they arrive; no built-in card processing",
 };
 
+/** Month the `APP_OPTIONS` prices were last verified. */
+export const APP_OPTIONS_CHECKED = "December 2026";
+
+/**
+ * Short price table shown on trade pages that have `appPicks`. Same rules as
+ * above: list prices (not promotions) from the vendor's own page only.
+ * Sources: joist.com/pricing, getjobber.com/pricing, housecallpro.com/pricing,
+ * and the Invoice Simple App Store listing.
+ */
+export const APP_OPTIONS: Array<{ name: string; href?: string; bestFor: string; price: string; cards: string }> = [
+  {
+    name: "Invoiceflint",
+    href: "/pricing",
+    bestFor: "Solo operators who invoice from a phone; works offline",
+    price: "Free to download and draft; one Pro plan with unlimited sending, price shown in the app",
+    cards: "No; you record payments",
+  },
+  {
+    name: "Invoice Simple",
+    href: "/compare/invoice-simple",
+    bestFor: "Occasional invoices with card payment",
+    price: "$6.99 (3 invoices), $14.99 (10), or $21.99 (unlimited) a month",
+    cards: "Yes",
+  },
+  {
+    name: "Joist",
+    href: "/compare/joist",
+    bestFor: "Contractors who want financing and change orders",
+    price: "$10 (5 documents), $17, $32, or $100 a month",
+    cards: "Yes",
+  },
+  {
+    name: "Jobber",
+    bestFor: "Service businesses that need scheduling",
+    price: "Core, 1 user: $49 a month, or $29 a month billed annually",
+    cards: "Yes",
+  },
+  {
+    name: "Housecall Pro",
+    bestFor: "Home-service teams that need dispatch",
+    price: "Basic, 1 user: $79 a month, or $59 a month billed annually",
+    cards: "Yes",
+  },
+];
+
 export const COMPETITORS: Competitor[] = [
   {
     slug: "invoice-simple",
@@ -42,7 +89,7 @@ export const COMPETITORS: Competitor[] = [
     description:
       "Comparing Invoiceflint and Invoice Simple: plans and invoice limits, read receipts, payments, and sending. An honest look at which invoice app fits you.",
     summary:
-      "Invoice Simple and Invoiceflint are both mobile invoice apps with read receipts. Invoice Simple's plans are tiered by how many invoices you send each month and include online card payments; Invoiceflint has a single Pro plan with unlimited sending, sends by WhatsApp as well as email, and works offline — but doesn't process card payments.",
+      "Invoice Simple and Invoiceflint are both mobile invoice apps with read receipts. Invoice Simple's plans are tiered by how many invoices you send each month and include online card payments; Invoiceflint has a single Pro plan with unlimited sending and works offline — but doesn't process card payments.",
     rows: [
       { label: "Platforms", us: US.platforms, them: "iPhone, Android, and web" },
       { label: "Pricing", us: US.pricing, them: "Essentials $6.99/mo, Plus $14.99/mo, Premium $21.99/mo (US App Store); free trial" },
@@ -54,7 +101,6 @@ export const COMPETITORS: Competitor[] = [
     ],
     chooseUs: [
       "You send more than a handful of invoices a month and don't want per-invoice limits.",
-      "Your clients live on WhatsApp.",
       "You often work without signal and need the app to work offline.",
       "You want estimates clients accept online and convert to invoices in one tap.",
     ],
@@ -74,14 +120,14 @@ export const COMPETITORS: Competitor[] = [
       },
       {
         title: "Sending and tracking",
-        body: "Both apps tell you when a client opens an invoice. Invoiceflint also opens WhatsApp with the invoice link and a message ready to send, and clients view, download, or accept documents in their browser without an account.",
+        body: "Both apps send by email, text, WhatsApp, or PDF and tell you when a client opens an invoice. In Invoiceflint, clients view, download, or accept documents in their browser without an account.",
       },
     ],
     faqs: [
       {
         question: "Is Invoiceflint a good alternative to Invoice Simple?",
         answer:
-          "Yes, if you want unlimited sending on one plan, WhatsApp sending, and an app that works offline. If taking card payments through the invoice is essential, Invoice Simple is the better fit, because Invoiceflint doesn't process payments.",
+          "Yes, if you want unlimited sending on one plan and an app that works offline. If taking card payments through the invoice is essential, Invoice Simple is the better fit, because Invoiceflint doesn't process payments.",
       },
       {
         question: "Does Invoiceflint limit how many invoices I can send?",
@@ -95,7 +141,8 @@ export const COMPETITORS: Competitor[] = [
       },
     ],
     source: { label: "Invoice Simple on the App Store", url: "https://apps.apple.com/us/app/invoice-simple-invoice-maker/id694831622" },
-    checked: "2026-11-01",
+    guides: ["joist-vs-invoice-simple"],
+    checked: "2026-12-22",
   },
   {
     slug: "joist",
@@ -107,7 +154,7 @@ export const COMPETITORS: Competitor[] = [
       "Joist is a contractor estimating and invoicing app with online payments, homeowner financing, and — on higher plans — change orders and scheduling. Invoiceflint is a simpler invoice and estimate app for any trade, with unlimited sending on one Pro plan, WhatsApp sending, and offline use, but without payment processing or financing.",
     rows: [
       { label: "Platforms", us: US.platforms, them: "iPhone, Android, and web" },
-      { label: "Pricing", us: US.pricing, them: "Basics $10/mo, Pro $17/mo, Elite $32/mo, Run $70/mo intro (monthly billing); 14-day free trial" },
+      { label: "Pricing", us: US.pricing, them: "Basics $10/mo, Pro $17/mo, Elite $32/mo, Run $100/mo (monthly billing, before promotions); 14-day free trial" },
       { label: "Document limits", us: "Unlimited with Pro", them: "Basics 5 documents a month; unlimited from Pro" },
       { label: "Estimates", us: "Yes; clients accept online, one-tap convert to invoice", them: "Yes, all plans" },
       { label: "Online payments", us: "No", them: "Yes, all plans" },
@@ -158,7 +205,8 @@ export const COMPETITORS: Competitor[] = [
       },
     ],
     source: { label: "Joist pricing", url: "https://www.joist.com/pricing" },
-    checked: "2026-11-01",
+    guides: ["joist-app-pricing", "joist-vs-invoice-simple"],
+    checked: "2026-12-22",
   },
   {
     slug: "invoice2go",

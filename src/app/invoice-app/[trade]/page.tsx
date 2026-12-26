@@ -9,6 +9,7 @@ import FaqList from "@/components/FaqList";
 import CtaBand from "@/components/CtaBand";
 import { TRADES, audienceOf, getTrade, invoiceNameWithArticle } from "@/lib/trades/content";
 import { getGuide } from "@/lib/guides/content";
+import { APP_OPTIONS, APP_OPTIONS_CHECKED } from "@/lib/compare/content";
 import { SITE_URL } from "@/lib/site";
 import {
   graph,
@@ -173,6 +174,51 @@ export default async function TradePage({
           </Link>
         </p>
       </section>
+
+      {/* Which app to choose */}
+      {trade.appPicks && (
+        <section className="mx-auto w-full max-w-5xl px-4 pb-20 sm:px-6 sm:pb-24">
+          <h2 className="text-3xl font-semibold tracking-tight text-balance text-ink sm:text-4xl">
+            {trade.appPicks.title}
+          </h2>
+          <p className="mt-4 max-w-3xl text-base leading-relaxed text-zinc-600 sm:text-lg">{trade.appPicks.answer}</p>
+          <div className="mt-8 overflow-x-auto rounded-2xl border border-zinc-200 bg-white">
+            <table className="w-full min-w-[640px] text-left text-sm">
+              <thead className="bg-paper">
+                <tr>
+                  {["App", "Best for", "Price", "Card payments"].map((h) => (
+                    <th key={h} scope="col" className="px-4 py-3 font-semibold text-ink">{h}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-zinc-100">
+                {APP_OPTIONS.map((o) => (
+                  <tr key={o.name} className="align-top">
+                    <th scope="row" className="px-4 py-3 font-medium text-zinc-800">
+                      {o.href ? <Link href={o.href} className="text-rust hover:underline">{o.name}</Link> : o.name}
+                    </th>
+                    <td className="px-4 py-3 text-zinc-600">{o.bestFor}</td>
+                    <td className="px-4 py-3 text-zinc-600">{o.price}</td>
+                    <td className="px-4 py-3 text-zinc-600">{o.cards}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-3 text-xs leading-relaxed text-zinc-500">
+            US prices from each vendor&rsquo;s own pricing page or App Store listing, checked {APP_OPTIONS_CHECKED},
+            before sales tax and promotions. They change often, so confirm before you subscribe. We make Invoiceflint.
+          </p>
+          <dl className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {trade.appPicks.picks.map((p) => (
+              <div key={p.when} className="rounded-2xl border border-zinc-200 bg-white p-6">
+                <dt className="font-semibold text-ink">{p.when}</dt>
+                <dd className="mt-2 text-sm leading-relaxed text-zinc-600">{p.pick}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
 
       {/* Billing tips */}
       <section className="mx-auto w-full max-w-6xl px-4 pb-20 sm:px-6 sm:pb-24">
