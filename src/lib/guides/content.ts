@@ -3542,7 +3542,7 @@ export const GUIDES: Guide[] = [
     description:
       "An invoice requests payment for one job; a statement summarizes a client's account over time. See when to send each, with an example and a message to copy.",
     datePublished: "2026-12-02",
-    dateModified: "2026-12-02",
+    dateModified: "2026-12-28",
     related: ["invoice-vs-purchase-order", "how-to-follow-up-on-unpaid-invoice", "invoice-vs-receipt"],
     trades: ["cleaners", "landscapers", "contractors"],
     body: [
@@ -3652,6 +3652,28 @@ export const GUIDES: Guide[] = [
       {
         type: "p",
         text: "Monthly is the common rhythm for clients you bill regularly, because it matches how most businesses close their books. Send it a few days before month end so the client can schedule payment, or right after, so the period is complete. For a client with one overdue invoice, skip the statement and send a reminder instead. For a client with three or more open invoices, send one as soon as the oldest becomes overdue.",
+      },
+      { type: "h2", text: "Should you send an invoice, a reminder, or a statement?" },
+      {
+        type: "table",
+        head: ["Your situation", "Send this", "Why"],
+        rows: [
+          ["The job just finished", "Invoice", "Nothing has been billed yet, so the client needs a numbered request for payment."],
+          ["One invoice is a few days late", "Payment reminder", "A short nudge about one invoice is enough."],
+          ["Two or more invoices are open", "Statement", "One page shows every open invoice and the total, so nothing gets missed."],
+          ["The client paid part of a bill", "Statement", "It shows the payment applied and the remaining balance."],
+          ["The client says they paid", "Receipt, or a statement showing the payment", "It confirms the money arrived and the balance is zero."],
+          ["You need to charge a late fee or add new work", "New invoice", "New charges always get their own invoice and number."],
+        ],
+      },
+      { type: "h2", text: "What if the client disagrees with the statement?" },
+      {
+        type: "p",
+        text: "Start with the invoice numbers. Ask the client to compare each listed invoice with the ones they have, and check whether a payment was made to a different invoice or never recorded on your side. Most disputes come down to a missing payment, a duplicate invoice, or a client who never received one of the invoices. If an invoice was never received, resend it and give a fresh due date in your message.",
+      },
+      {
+        type: "p",
+        text: "If you find a mistake on your side, correct it with a credit entry and send an updated statement, rather than editing the original invoice. That keeps your records consistent with what the client already has.",
       },
       { type: "h2", text: "Common mistakes with statements" },
       {
