@@ -44,7 +44,7 @@ export const GUIDES: Guide[] = [
     description:
       "Joist costs $10, $17, $32, or $100 a month depending on the plan. See what each includes, the card and ACH fees, how financing works, and who needs which.",
     datePublished: "2026-12-22",
-    dateModified: "2026-12-22",
+    dateModified: "2026-12-29",
     related: ["joist-vs-invoice-simple", "how-to-write-an-estimate", "how-to-ask-for-a-deposit"],
     trades: ["contractors", "roofers", "painters"],
     body: [
@@ -88,6 +88,27 @@ export const GUIDES: Guide[] = [
         ["Total", "", "$1,260.80"],
       ] },
       { type: "p", text: "Moving those card payments to ACH would cut the fees to $300 or less, because each transfer costs 1% and never more than $15." },
+      { type: "h2", text: "How can you lower your Joist bill?" },
+      { type: "p", text: "Most of the cost is payment fees, not the plan, so the biggest savings come from how clients pay. Using the rates above, here is what one payment costs at different invoice sizes:" },
+      { type: "table", head: ["Invoice total", "Card fee", "ACH fee", "You save with ACH"], rows: [
+        ["$300", "$10.96", "$3.00", "$7.96"],
+        ["$500", "$17.94", "$5.00", "$12.94"],
+        ["$1,500", "$52.84", "$15.00", "$37.84"],
+        ["$5,000", "$174.99", "$15.00", "$159.99"],
+      ] },
+      { type: "ol", items: [
+        "Offer bank transfer first on any invoice over about $500. The 1% rate is a bargain until the $15 cap, which a $1,500 invoice reaches.",
+        "Pay annually if you're sure you'll stay. Two months free on Pro brings $204 down to $170, a $34 saving.",
+        "Take a deposit before you start. It lowers the amount at risk and spreads fees over smaller payments. See [how to ask for a deposit](/guides/how-to-ask-for-a-deposit).",
+        "Match the plan to your volume. If you send five or fewer documents a month, Basics at $10 beats Pro at $17.",
+      ] },
+      { type: "h2", text: "What should you check before you subscribe?" },
+      { type: "ul", items: [
+        "Run the trial on a real job, from estimate to paid invoice, before the 14 days end.",
+        "Count your documents for a typical month, estimates included, to see whether Basics is enough.",
+        "Ask how a payout reaches your bank and how long it takes.",
+        "Confirm the current price in Joist's pricing page or the app store you'll subscribe through, since plans and promotions change.",
+      ] },
       { type: "h2", text: "What are the alternatives to Joist?" },
       { type: "ul", items: [
         "Invoice Simple: $6.99, $14.99, or $21.99 a month, tiered by how many invoices you send. See [Joist vs. Invoice Simple](/guides/joist-vs-invoice-simple).",
