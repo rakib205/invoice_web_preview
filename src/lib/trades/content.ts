@@ -449,7 +449,17 @@ export const TRADES: Trade[] = [
       },
     ],
     guides: ["how-to-ask-for-a-deposit", "how-to-write-an-estimate", "how-to-invoice-labor-and-materials"],
-    dateModified: "2026-10-31",
+    appPicks: {
+      title: "Which invoice app should a contractor choose?",
+      answer: "A small contractor usually needs estimates the customer can approve, a deposit invoice before work starts, progress invoices as stages finish, and a clear balance at the end. Invoiceflint, Joist, and Invoice Simple all cover that. Joist is the one to look at if you want financing and change-order tools; Jobber and Housecall Pro suit crews that need scheduling and dispatch. None of these replace construction accounting software for job costing or payroll.",
+      picks: [
+        { when: "You bill a deposit, progress payments, and a final balance", pick: "Invoiceflint: send the estimate, let the customer accept it online, then convert it to an invoice with one tap. Deposits and earlier payments show as lines on the final invoice." },
+        { when: "You want financing offered to customers or detailed change orders", pick: "Joist. Invoiceflint has no financing, and change orders are simply extra lines on an invoice." },
+        { when: "You want customers to pay by card from the invoice", pick: "Joist, Invoice Simple, Jobber, or Housecall Pro. Invoiceflint records payments but doesn't process them." },
+        { when: "You run crews that need scheduling, dispatch, or job costing", pick: "Jobber or Housecall Pro for scheduling, and dedicated construction software for job costing. Invoiceflint does neither." },
+      ],
+    },
+    dateModified: "2026-12-31",
     templateDetail: {
       lineItems: [
         { item: "Deposit", note: "A first invoice due before work starts. Reference the signed estimate or contract." },
