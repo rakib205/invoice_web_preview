@@ -105,7 +105,7 @@ export const GUIDES: Guide[] = [
     description:
       "Joist or Invoice Simple? Compare plans, monthly limits, estimates, and financing, with picks for plumbers, drywall, flooring, and painting contractors.",
     datePublished: "2026-12-22",
-    dateModified: "2026-12-22",
+    dateModified: "2026-12-27",
     related: ["joist-app-pricing", "how-to-write-an-estimate", "free-invoice-template-vs-app"],
     trades: ["plumbers", "painters", "contractors"],
     body: [
@@ -141,6 +141,17 @@ export const GUIDES: Guide[] = [
       { type: "p", text: "Most flooring installers will get more from Joist. Whole-house flooring runs into thousands of dollars, so deposits and financing matter, and the estimate decides whether you win the job. Watch the card fees: at Joist's 3.49% + $0.49, a $6,000 floor paid by card costs $209.89, while a bank transfer costs at most $15." },
       { type: "h2", text: "Which is better for painters?" },
       { type: "p", text: "Painters who quote interiors and exteriors every week usually need unlimited documents and photos on the estimate, which means Joist Pro at $17 or Invoice Simple Premium at $21.99. If you finance large exteriors or want change orders, Joist is the clear choice. If you prefer something simpler, see our [invoice app for painters](/invoice-app/painters)." },
+      { type: "h2", text: "What does each plan cost over a full year?" },
+      { type: "p", text: "Monthly prices hide the yearly total, so here is the arithmetic: the monthly price times 12, before promotions and before any card fees. Annual billing on either app can lower these numbers, so check the current offer before you pay." },
+      { type: "table", head: ["Plan", "Monthly price", "Twelve months"], rows: [
+        ["Joist Basics", "$10", "$120"],
+        ["Joist Pro", "$17", "$204"],
+        ["Joist Elite", "$32", "$384"],
+        ["Invoice Simple Essentials", "$6.99", "$83.88"],
+        ["Invoice Simple Plus", "$14.99", "$179.88"],
+        ["Invoice Simple Premium", "$21.99", "$263.88"],
+      ] },
+      { type: "p", text: "The two unlimited plans, Joist Pro and Invoice Simple Premium, differ by $59.88 over a year. That is a small gap next to a single job that Joist's financing or change orders help you win, and a large one if you only ever send a handful of simple invoices." },
       { type: "h2", text: "What do both apps leave out?" },
       { type: "ul", items: [
         "Neither has a free plan for ongoing use, only trials.",
@@ -155,6 +166,16 @@ export const GUIDES: Guide[] = [
         "If you send more than ten invoices, compare the unlimited plans: Joist Pro at $17 and Invoice Simple Premium at $21.99.",
         "Use the free trial to send one real estimate, open it on a customer's phone, and see which one you'd be happy to send again.",
       ] },
+      { type: "h2", text: "What should you do if you switch apps later?" },
+      { type: "p", text: "Moving from one invoicing app to another is easier if you do it at a natural break, such as the start of a month or a quarter, rather than mid-job. A short checklist keeps your records clean:" },
+      { type: "ol", items: [
+        "Finish and send every open estimate from the old app, so clients are not asked to approve the same job twice.",
+        "Leave unpaid invoices where they are until they are paid, and keep the old subscription active at least that long.",
+        "Download or screenshot your client list, saved items, and tax rates before you cancel anything.",
+        "Pick a starting number in the new app that continues your old sequence instead of restarting at 1. Our guide on [how to number invoices](/guides/how-to-number-invoices) explains why duplicate numbers cause trouble.",
+        "Tell repeat clients that invoices will look different, using the message below.",
+      ] },
+      { type: "template", label: "Message to repeat clients after you switch invoicing apps", text: "Hi [Client name], a quick heads-up: I've moved my invoicing to a new app, so my next invoice will look a little different and come from a new link. The amount, my business name, and where to send payment haven't changed. If anything looks off when it arrives, just reply to this message and I'll sort it out. Thanks, [Your name]" },
       { type: "h2", text: "Where does Invoiceflint fit?" },
       { type: "p", text: "Invoiceflint is a third option if you want estimates and invoices without tiers. There's one Pro plan with unlimited sending, it works offline, clients accept estimates in their browser, and you're notified when they open an invoice. You can create and preview unlimited documents for free first. It doesn't take card payments, offer financing, or have a web version, so choose Joist or Invoice Simple if you need those. Compare directly: [Invoiceflint vs. Joist](/compare/joist) and [Invoiceflint vs. Invoice Simple](/compare/invoice-simple)." },
     ],
