@@ -39,6 +39,153 @@ export type Guide = {
 
 export const GUIDES: Guide[] = [
   {
+    slug: "how-to-make-an-invoice-in-google-sheets",
+    title: "How to Make an Invoice in Google Sheets (Free Template)",
+    description:
+      "Make an invoice in Google Sheets in 15 minutes: start from a template, add totals formulas, a status dropdown, a PDF export, and a simple invoice tracker.",
+    datePublished: "2027-01-01",
+    dateModified: "2027-01-01",
+    related: ["how-to-make-an-invoice-in-excel", "how-to-make-an-invoice-in-google-docs", "free-invoice-template-vs-app"],
+    trades: ["freelancers", "contractors", "consultants"],
+    body: [
+      {
+        type: "p",
+        text: "To make an invoice in Google Sheets, open a new spreadsheet (or copy a template from the Sheets template gallery), list your business and client details at the top, add one row per job with quantity and rate, and use formulas for the line totals, tax, and total due. Then download the sheet as a PDF and send the PDF instead of the spreadsheet.",
+      },
+      {
+        type: "p",
+        text: "Sheets has one big advantage over a Word file: it can also be your invoice log. A second tab can list every invoice you've sent, with a paid or unpaid status that changes color, so you see who owes you at a glance. This guide covers both the invoice itself and that tracker.",
+      },
+      { type: "h2", text: "How do you make an invoice in Google Sheets step by step?" },
+      {
+        type: "ol",
+        items: [
+          "Open Google Sheets and choose a template. From the template gallery, pick the invoice template (it sits in the Work section) and use File, then Make a copy, so the original stays clean. Or start with a blank sheet and build the layout below.",
+          "Name the first tab \"Invoice\". Turn off gridlines under View, then Show, so it reads like a document.",
+          "At the top, enter your business name, address, email, and phone, then \"INVOICE\", an invoice number such as INV-0042, the invoice date, and a specific due date.",
+          "Add a \"Bill to\" block with the client's name, company, and address.",
+          "Create a table with the headings Description, Qty, Rate, and Amount.",
+          "Add one row per job or item, leaving a few spare rows inside the table.",
+          "Under the table, add Subtotal, Tax, and Total due using the formulas in the next section.",
+          "Add payment instructions and terms beneath the total.",
+          "Download as a PDF with File, then Download, then PDF. Send the PDF to the client.",
+        ],
+      },
+      { type: "h2", text: "Which Google Sheets formulas does an invoice need?" },
+      {
+        type: "p",
+        text: "Assume headings are in row 12, items run from row 13 to row 22, Qty is column B, Rate is column C, and Amount is column D. The tax rate sits in its own cell, C25, formatted as a percentage, so you can change it per client.",
+      },
+      {
+        type: "table",
+        head: ["Cell", "What it shows", "Formula"],
+        rows: [
+          ["D13 (copy down)", "Line amount", "=B13*C13"],
+          ["D13 (one-cell alternative)", "Line amounts for every row at once", "=ARRAYFORMULA(IF(B13:B22=\"\",\"\",B13:B22*C13:C22))"],
+          ["D24", "Subtotal", "=SUM(D13:D22)"],
+          ["D25", "Tax", "=ROUND(D24*C25,2)"],
+          ["D26", "Total due", "=D24+D25"],
+        ],
+      },
+      {
+        type: "p",
+        text: "The ARRAYFORMULA version goes in D13 only and fills the whole column, so adding a row never means copying a formula down. If only some items are taxable, add a \"Taxable?\" column and total just those rows with =SUMIF.",
+      },
+      {
+        type: "tip",
+        text: "Format Rate, Amount, and Total cells as currency so cents always show, and check the total against a calculator the first time you use a new sheet. One overwritten formula is the most common spreadsheet invoice error.",
+      },
+      { type: "h2", text: "What does a finished invoice look like?" },
+      {
+        type: "p",
+        text: "Here's a worked example for a freelance web designer. The tax rate in C25 is 0% because this client is in a state where the work isn't taxed in this example. Check your own state's rules on what's taxable.",
+      },
+      {
+        type: "table",
+        head: ["Description", "Qty", "Rate", "Amount"],
+        rows: [
+          ["Homepage design, 1 page", "1", "$600.00", "$600.00"],
+          ["Inner page layouts", "3", "$250.00", "$750.00"],
+          ["Revision rounds beyond 2 (hours)", "2", "$75.00", "$150.00"],
+          ["Subtotal", "", "", "$1,500.00"],
+          ["Tax (0%)", "", "", "$0.00"],
+          ["Total due by Jan 31, 2027", "", "", "$1,500.00"],
+        ],
+      },
+      { type: "h2", text: "What should a Google Sheets invoice include?" },
+      {
+        type: "ul",
+        items: [
+          "Your business name and contact details, plus any tax or license number your trade or state requires.",
+          "The client's name and billing address.",
+          "A unique invoice number and the invoice date.",
+          "A specific due date, such as \"Due January 31, 2027\", rather than only \"Net 30\".",
+          "Itemized lines with quantities and rates so the client can check the math.",
+          "Subtotal, any discount, tax, and the total due.",
+          "How to pay: bank transfer details, a payment app handle, or a payment link. Our guide on [how to number invoices](/guides/how-to-number-invoices) covers the numbering.",
+        ],
+      },
+      { type: "h2", text: "How do you track invoices in Google Sheets?" },
+      {
+        type: "p",
+        text: "Add a second tab called \"Tracker\" with one row per invoice. It takes five minutes and saves you from rereading old emails to see who hasn't paid.",
+      },
+      {
+        type: "table",
+        head: ["Column", "What goes in it", "Tip"],
+        rows: [
+          ["A: Invoice #", "INV-0042", "Never reuse a number"],
+          ["B: Client", "Rivera Design", "Keep spelling consistent"],
+          ["C: Amount", "1500", "Format as currency"],
+          ["D: Due date", "2027-01-31", "Format as a date"],
+          ["E: Status", "Sent, Paid, or Overdue", "Use a dropdown (Insert, then Dropdown)"],
+        ],
+      },
+      {
+        type: "ul",
+        items: [
+          "Turn column E into a dropdown with the values Draft, Sent, Paid so you never mistype a status.",
+          "Use Format, then Conditional formatting to shade a row green when E is \"Paid\".",
+          "Add a second rule with a custom formula such as =AND($E2<>\"Paid\",$D2<TODAY()) to shade overdue rows red.",
+          "Total what you're owed with =SUMIF(E:E,\"<>Paid\",C:C).",
+        ],
+      },
+      { type: "h2", text: "Should you send the Google Sheet or a PDF?" },
+      {
+        type: "p",
+        text: "Send a PDF. If you share the sheet itself, the client can edit it, see your other tabs, or look at a different version later. A PDF is a fixed record that looks the same on every device, and it can be forwarded to an accounts payable team as-is. Keep the editable sheet private and save each PDF with its invoice number in the filename.",
+      },
+      {
+        type: "template",
+        label: "Email or text to send with the PDF",
+        text: "Hi [Name], thanks for working with us. Invoice [INV-0042] for [$1,500.00] is attached, due [January 31, 2027]. You can pay by [bank transfer / Zelle / check] using the details at the bottom of the invoice. Please include the invoice number in the payment note. Let me know if you have any questions!",
+      },
+      { type: "h2", text: "What are the limits of invoicing in Google Sheets?" },
+      {
+        type: "ul",
+        items: [
+          "No open tracking. Sheets can't tell you whether the client opened the PDF, so you can't tell \"never saw it\" from \"saw it, hasn't paid\".",
+          "Manual status. You update the tracker yourself, and nothing reminds you to follow up.",
+          "Copy-paste risk. Reusing last month's invoice tab makes it easy to leave an old number or client name behind.",
+          "Awkward on a phone. Editing a grid on a small screen between jobs is slow, so invoices tend to wait until you're at a computer.",
+        ],
+      },
+      {
+        type: "p",
+        text: "For a handful of invoices a month, a sheet is a perfectly good tool. It starts to cost you time when you invoice from job sites or spend evenings chasing payments.",
+      },
+      { type: "h2", text: "How does Invoiceflint handle the same job?" },
+      {
+        type: "p",
+        text: "Invoiceflint does this from your phone. You add line items, quantities, rates, discounts, and tax, and it calculates totals and invoice numbers for you. You can send the invoice as a link, by email, on WhatsApp, or as a PDF, and you get a push notification when the client opens it. Each invoice moves through Draft, Sent, Viewed, and Paid, overdue ones stand out, and you can record payments as they arrive, so the tracker tab isn't needed. It's free to download, and you can create and preview unlimited invoices for free; sending beyond the free limit, extra templates, and automatic reminders come with Pro.",
+      },
+      {
+        type: "p",
+        text: "If you'd still like a spreadsheet-style starting point, try our free [invoice generator](/invoice-generator) or browse the [invoice templates](/invoice-templates).",
+      },
+    ],
+  },
+  {
     slug: "joist-app-pricing",
     title: "Joist App Pricing: What Each Plan Costs (2026)",
     description:
@@ -187,7 +334,7 @@ export const GUIDES: Guide[] = [
       "Make an invoice in Excel or Google Sheets in 10 minutes: the exact layout, the formulas for totals and tax, a worked example, and the limits to know.",
     datePublished: "2026-12-21",
     dateModified: "2026-12-21",
-    related: ["how-to-make-an-invoice-in-google-docs", "free-invoice-template-vs-app", "how-to-number-invoices"],
+    related: ["how-to-make-an-invoice-in-google-docs", "free-invoice-template-vs-app", "how-to-number-invoices", "how-to-make-an-invoice-in-google-sheets"],
     trades: ["freelancers", "contractors", "consultants"],
     body: [
       {
@@ -326,7 +473,7 @@ export const GUIDES: Guide[] = [
       "To make an invoice in Google Docs, build a table of line items and totals. Get the steps, a copy-ready layout, and what Docs can't do for you.",
     datePublished: "2026-12-14",
     dateModified: "2026-12-14",
-    related: ["free-invoice-template-vs-app", "how-to-number-invoices", "how-to-invoice-a-client", "how-to-make-an-invoice-in-excel"],
+    related: ["free-invoice-template-vs-app", "how-to-number-invoices", "how-to-make-an-invoice-in-google-sheets", "how-to-make-an-invoice-in-excel"],
     trades: ["freelancers", "handymen", "graphic-designers"],
     body: [
       {
